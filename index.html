@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mariana Guzmán - Systems Engineer & Educational Technology Specialist">
+    <title>Mariana Guzmán — Systems Engineer & Educational Technology Specialist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas class="webgl" id="webgl-canvas"></canvas>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero__content">
+                <h1 class="hero__title">Mariana Guzmán</h1>
+                <p class="hero__subtitle">Systems Engineer & Educational Technology Specialist</p>
+            </div>
+            <div class="hero__visual">
+                <div class="model-container model-container--hero" id="model-hero"></div>
+                <p class="model-hint">
+                    <span class="model-hint__icon">🖱️</span>
+                    Drag to rotate • Scroll to zoom
+                </p>
+            </div>
+        </header>
+
+        <section class="section" id="summary">
+            <div class="section__container">
+                <div class="section__text">
+                    <h2 class="section__title">Professional Summary</h2>
+                    <div class="section__content">
+                        <p class="lead">Systems Engineer with a Master's in Educational Technology and strong digital competencies.</p>
+                        <p>Experienced in engineering leadership, fullstack web development, instructional design, and data analysis. Skilled at integrating technology with education, ensuring accessibility, usability, and functionality in digital solutions.</p>
+                        <p>Career trajectory spans military data analysis, web programming, educational technology consulting, and engineering leadership.</p>
+                    </div>
+                </div>
+                <div class="section__visual">
+                    <div class="model-container" id="model-summary"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="experience">
+            <div class="section__container section__container--reverse">
+                <div class="section__visual">
+                    <div class="model-container" id="model-experience"></div>
+                </div>
+                <div class="section__text">
+                    <h2 class="section__title">Work Experience</h2>
+                    <div class="section__content">
+                        <article class="job">
+                            <h3 class="job__title">Engineering Lead</h3>
+                            <p class="job__company">MDC-Mexico Development Center</p>
+                            <ul class="job__list">
+                                <li>Recruited and trained technical teams</li>
+                                <li>Solved complex web and algorithmic challenges</li>
+                                <li>Ensured accessibility and compatibility across browsers and devices</li>
+                                <li>Applied ADA Section 508 and WCAG standards</li>
+                                <li>Directed technical deliverables with precision and attention to detail</li>
+                            </ul>
+                        </article>
+
+                        <article class="job">
+                            <h3 class="job__title">Fullstack Web Developer</h3>
+                            <p class="job__company">MDC-Mexico Development Center</p>
+                            <ul class="job__list">
+                                <li>Developed and enhanced LMS systems using JavaScript, HTML, CSS</li>
+                                <li>Designed responsive layouts for online learning</li>
+                                <li>Supported undocumented systems and improved functionality</li>
+                                <li>Built PHP-based licensing management solutions</li>
+                                <li>Applied SCORM and Captivate standards for e-learning</li>
+                            </ul>
+                        </article>
+
+                        <article class="job">
+                            <h3 class="job__title">Freelance Educational Technology Specialist</h3>
+                            <p class="job__company">Independent</p>
+                            <ul class="job__list">
+                                <li>Designed instructional sequences and virtual work plans during the pandemic</li>
+                                <li>Integrated pedagogy with digital tools for effective online learning</li>
+                                <li>Applied e-learning methodologies and instructional design frameworks</li>
+                                <li>Delivered adaptable solutions in fully remote contexts</li>
+                            </ul>
+                        </article>
+
+                        <article class="job">
+                            <h3 class="job__title">Web Programmer (Laravel & Vue.js)</h3>
+                            <p class="job__company">Contract Position</p>
+                            <ul class="job__list">
+                                <li>Developed clothing inventory management system</li>
+                                <li>Tracked fabric availability and production phases</li>
+                                <li>Integrated front-end and back-end components for scalability</li>
+                                <li>Translated business requirements into technical solutions</li>
+                            </ul>
+                        </article>
+
+                        <article class="job">
+                            <h3 class="job__title">Honorary Web Developer & Educational Content Designer</h3>
+                            <p class="job__company">Coding School</p>
+                            <ul class="job__list">
+                                <li>Conducted requirements analysis and solution design</li>
+                                <li>Built internal PHP systems and MySQL databases</li>
+                                <li>Created instructional sequences for coding school</li>
+                                <li>Delivered training, workshops, and follow-up for learners</li>
+                                <li>Produced clear technical and educational documentation</li>
+                            </ul>
+                        </article>
+
+                        <article class="job">
+                            <h3 class="job__title">Auxiliary IT Soldier</h3>
+                            <p class="job__company">Mexican Army</p>
+                            <ul class="job__list">
+                                <li>Managed data analysis, databases, and statistical reporting</li>
+                                <li>Conducted large-scale data entry and system maintenance</li>
+                                <li>Tracked personnel across Oaxaca with daily Excel reports</li>
+                                <li>Developed discipline, precision, and operational efficiency</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <div class="section__container">
+                <div class="section__text">
+                    <h2 class="section__title">Education</h2>
+                    <div class="section__content">
+                        <article class="education">
+                            <h3 class="education__title">Master's in Educational Technology</h3>
+                            <p class="education__institution">University</p>
+                            <p>Focused on pedagogical strategies for virtual learning, emphasizing human–computer interaction, usability, security, and functionality.</p>
+                        </article>
+
+                        <article class="education">
+                            <h3 class="education__title">Bachelor's in Computer Systems Engineering</h3>
+                            <p class="education__institution">Web Development Specialization — Final Grade: 91.6</p>
+                            <p>Specialized in web programming and software development in Java, with strong logical–mathematical problem-solving skills.</p>
+                        </article>
+
+                        <article class="education">
+                            <h3 class="education__title">Postgraduate Diploma in Marketing, Advertising, and Social Media</h3>
+                            <p class="education__institution">2018–2019</p>
+                            <p>Emphasis on digital marketing strategies, advertising practices, and the role of social media in organizational communication.</p>
+                        </article>
+
+                        <article class="education">
+                            <h3 class="education__title">Diploma in Digital Resources for the Classroom</h3>
+                            <p class="education__institution">UNIR México (2019)</p>
+                            <p>Social media in education, mobile learning content, gamification, programming and robotics for teachers.</p>
+                        </article>
+
+                        <article class="education">
+                            <h3 class="education__title">Diploma in Fundamentals of the Digital Educational Community</h3>
+                            <p class="education__institution">2019–2020</p>
+                            <p>Big data to information, data protection and privacy, collaborative tools for online education.</p>
+                        </article>
+
+                        <article class="education">
+                            <h3 class="education__title">Diploma in Educational Neurotechnology and Innovation</h3>
+                            <p>Neuroeducation methodologies, cognitive processes, and digital innovation for enhanced learning experiences.</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="section__visual">
+                    <div class="model-container" id="model-education"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="skills">
+            <div class="section__container section__container--reverse">
+                <div class="section__visual">
+                    <div class="model-container" id="model-skills"></div>
+                </div>
+                <div class="section__text">
+                    <h2 class="section__title">Key Skills</h2>
+                    <div class="section__content">
+                        <div class="skills-grid">
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Leadership & Management</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Engineering Leadership</span>
+                                    <span class="skill-tag">Team Management</span>
+                                    <span class="skill-tag">Technical Training</span>
+                                    <span class="skill-tag">Project Direction</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Web Development</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">HTML/CSS</span>
+                                    <span class="skill-tag">PHP</span>
+                                    <span class="skill-tag">Laravel</span>
+                                    <span class="skill-tag">Vue.js</span>
+                                    <span class="skill-tag">MySQL</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Educational Technology</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Instructional Design</span>
+                                    <span class="skill-tag">SCORM Standards</span>
+                                    <span class="skill-tag">Captivate</span>
+                                    <span class="skill-tag">LMS Development</span>
+                                    <span class="skill-tag">E-learning Methodologies</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Accessibility & Standards</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">ADA Section 508</span>
+                                    <span class="skill-tag">WCAG Compliance</span>
+                                    <span class="skill-tag">Cross-browser Compatibility</span>
+                                    <span class="skill-tag">Responsive Design</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Data & Analysis</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Data Analysis</span>
+                                    <span class="skill-tag">Statistical Reporting</span>
+                                    <span class="skill-tag">Excel</span>
+                                    <span class="skill-tag">Data Visualization</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h3 class="skill-category__title">Communication</h3>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Technical Documentation</span>
+                                    <span class="skill-tag">Training Delivery</span>
+                                    <span class="skill-tag">Workshop Facilitation</span>
+                                    <span class="skill-tag">Digital Pedagogy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="section__container">
+                <div class="section__text">
+                    <h2 class="section__title">Get in Touch</h2>
+                    <div class="section__content">
+                        <p class="lead">Ready to collaborate on innovative educational technology solutions or discuss engineering leadership opportunities.</p>
+                        
+                        <div class="contact-grid">
+                            <a href="mailto:mggzmn91@gmail.com" class="contact-card">
+                                <span class="contact-card__icon">📧</span>
+                                <div class="contact-card__content">
+                                    <span class="contact-card__label">Email</span>
+                                    <span class="contact-card__value">mggzmn91@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="tel:9512099473" class="contact-card">
+                                <span class="contact-card__icon">📱</span>
+                                <div class="contact-card__content">
+                                    <span class="contact-card__label">Phone</span>
+                                    <span class="contact-card__value">951-209-9473</span>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/mariana-guzman-mggzmn" target="_blank" rel="noopener noreferrer" class="contact-card">
+                                <span class="contact-card__icon">💼</span>
+                                <div class="contact-card__content">
+                                    <span class="contact-card__label">LinkedIn</span>
+                                    <span class="contact-card__value">mariana-guzman-mggzmn</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="section__visual">
+                    <div class="model-container" id="model-contact"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2024 Mariana Guzmán. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>
