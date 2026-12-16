@@ -1,307 +1,437 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mariana Guzmán - Systems Engineer & Educational Technology Specialist">
-    <title>Mariana Guzmán — Systems Engineer & Educational Technology Specialist</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio y currículum interactivo de Mariana G. Guzmán García: Learning Technology Specialist, Digital Learning Developer y Accessibility Specialist (WCAG 2.1 AA).">
+  <meta name="author" content="Mariana G. Guzmán García">
+  <meta name="theme-color" content="#fbfbfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e16" media="(prefers-color-scheme: dark)">
+  <title>Mariana G. Guzmán García · Learning Technology &amp; Accessibility Specialist</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-    <canvas class="webgl" id="webgl-canvas"></canvas>
+  <a class="skip-link" href="#contenido-principal" data-i18n="skip">Saltar al contenido principal</a>
 
-    <main class="content">
-        <header class="hero">
-            <div class="hero__content">
-                <h1 class="hero__title">Mariana Guzmán</h1>
-                <p class="hero__subtitle">Systems Engineer & Educational Technology Specialist</p>
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar"></span>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="Mariana G. Guzmán García — Inicio">
+        <span class="brand__mark" aria-hidden="true">MG</span>
+        <span class="brand__name">Mariana G. Guzmán</span>
+      </a>
+
+      <div class="preferences" role="toolbar" aria-label="Preferencias inclusivas" data-i18n-aria-label="prefs.label">
+        <div class="preferences__group" role="group" aria-label="Tema de color" data-i18n-aria-label="prefs.themeGroup">
+          <button type="button" class="pref-btn" id="theme-toggle" aria-pressed="false" data-i18n="prefs.theme">Modo oscuro</button>
+        </div>
+        <div class="preferences__group" role="group" aria-label="Tamaño de texto" data-i18n-aria-label="prefs.sizeGroup">
+          <button type="button" class="pref-btn" id="text-toggle" aria-pressed="false" data-i18n="prefs.size">Texto grande (A+)</button>
+        </div>
+        <div class="preferences__group" role="group" aria-label="Idioma" data-i18n-aria-label="prefs.langGroup">
+          <button type="button" class="pref-btn pref-btn--lang" id="lang-es" data-lang="es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" class="pref-btn pref-btn--lang" id="lang-en" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="Navegación principal" data-i18n-aria-label="nav.label">
+      <ul class="container nav__list">
+        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#merian" data-i18n="nav.merian">Proyecto Merian</a></li>
+        <li><a href="#competencias" data-i18n="nav.skills">Competencias</a></li>
+        <li><a href="#experiencia" data-i18n="nav.experience">Experiencia</a></li>
+        <li><a href="#formacion" data-i18n="nav.education">Formación</a></li>
+        <li><a href="#certificaciones" data-i18n="nav.certifications">Certificaciones</a></li>
+        <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Portafolio profesional &amp; currículum web</p>
+        <h1 class="hero__title" id="hero-title">Mariana G. Guzmán García</h1>
+        <p class="hero__roles" data-i18n="hero.roles">Learning Technology Specialist · Digital Learning Developer · Accessibility Specialist</p>
+        <p class="hero__location">
+          <span data-i18n="hero.location">Oaxaca de Juárez, México</span>
+        </p>
+        <ul class="hero__contact" aria-label="Datos de contacto" data-i18n-aria-label="hero.contactLabel">
+          <li>
+            <a href="mailto:mggzmn91@gmail.com" data-i18n="hero.email">Enviar correo a mggzmn91@gmail.com</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/mariana-guzman-mggzmn" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.linkedin">Perfil de LinkedIn (se abre en una nueva pestaña)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://mggzmn.github.io/cv_mariana/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.portfolio">Portafolio en GitHub Pages (se abre en una nueva pestaña)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container">
+        <h2 class="section__title" id="sobre-mi-title" data-i18n="about.title">Perfil profesional</h2>
+        <p class="prose" data-i18n="about.body">
+          Ingeniera en Sistemas con Maestría en Tecnología Educativa y Competencias Digitales, especializada en el diseño y arquitectura de ecosistemas de aprendizaje digitales accesibles e interactivos (LXD). Experiencia sólida combinando desarrollo web Full Stack, gestión de plataformas LMS y estándares de e-learning (SCORM 1.2/2004) con normativas internacionales de accesibilidad (WCAG, Section 508, ADA) y principios UX. Trayectoria comprobada liderando equipos de ingeniería, optimizando la usabilidad de contenidos educativos y transformando necesidades pedagógicas en soluciones tecnológicas escalables.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROYECTO MERIAN -->
+    <section class="section section--alt" id="merian" aria-labelledby="merian-title">
+      <div class="container">
+        <h2 class="section__title" id="merian-title" data-i18n="merian.title">Proyecto destacado · Merian Framework</h2>
+        <p class="section__lead" data-i18n="merian.subtitle">Framework empresarial HTML5 y motor híbrido de presentación e-Learning.</p>
+
+        <ul class="chips" aria-label="Tecnologías del proyecto" data-i18n-aria-label="merian.stackLabel">
+          <li class="chip">Vanilla JS (ES6+)</li>
+          <li class="chip">Clean Architecture &amp; SOLID</li>
+          <li class="chip">HTML5</li>
+          <li class="chip">CSS3</li>
+          <li class="chip">IntersectionObserver</li>
+          <li class="chip">ResizeObserver</li>
+          <li class="chip">SCORM 1.2 / 2004</li>
+          <li class="chip">WebVTT</li>
+          <li class="chip">WCAG 2.1 AA</li>
+        </ul>
+
+        <div class="tabs" data-tabs>
+          <div class="tabs__tablist" role="tablist" aria-label="Detalles del proyecto Merian" data-i18n-aria-label="merian.tabsLabel">
+            <button type="button" class="tabs__tab" role="tab" id="tab-arquitectura" aria-controls="panel-arquitectura" aria-selected="true" tabindex="0" data-i18n="merian.tab1">Arquitectura híbrida</button>
+            <button type="button" class="tabs__tab" role="tab" id="tab-subsistemas" aria-controls="panel-subsistemas" aria-selected="false" tabindex="-1" data-i18n="merian.tab2">Subsistemas modulares</button>
+            <button type="button" class="tabs__tab" role="tab" id="tab-scorm" aria-controls="panel-scorm" aria-selected="false" tabindex="-1" data-i18n="merian.tab3">Multimedia y SCORM</button>
+          </div>
+
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="panel-arquitectura" aria-labelledby="tab-arquitectura" tabindex="0">
+              <h3 data-i18n="merian.panel1.title">Dos paradigmas de presentación</h3>
+              <p class="prose" data-i18n="merian.panel1.body">
+                Motor capaz de renderizar un mismo contenido bajo dos modos de experiencia, sin dependencias externas:
+              </p>
+              <ul class="feature-list">
+                <li data-i18n-html="merian.panel1.item1"><strong>Modo diapositivas secuenciales:</strong> navegación lineal estilo PowerPoint paso a paso.</li>
+                <li data-i18n-html="merian.panel1.item2"><strong>Modo sitio web navegable:</strong> recorrido por secciones con scroll dinámico y sincronización de visibilidad.</li>
+              </ul>
             </div>
-            <div class="hero__visual">
-                <div class="model-container model-container--hero" id="model-hero"></div>
-                <p class="model-hint">
-                    <span class="model-hint__icon">🖱️</span>
-                    Drag to rotate • Scroll to zoom
-                </p>
+
+            <div class="tabs__panel" role="tabpanel" id="panel-subsistemas" aria-labelledby="tab-subsistemas" tabindex="0" hidden>
+              <h3 data-i18n="merian.panel2.title">Más de 10 subsistemas bajo Clean Architecture y SOLID</h3>
+              <p class="prose" data-i18n="merian.panel2.body">
+                Módulos desacoplados y especializados que garantizan mantenibilidad y escalabilidad:
+              </p>
+              <ul class="feature-list">
+                <li data-i18n-html="merian.panel2.item1"><strong>Motor de visibilidad:</strong> IntersectionObserver y ResizeObserver.</li>
+                <li data-i18n-html="merian.panel2.item2"><strong>Tabla de contenidos:</strong> sincronizada en tiempo real con la sección visible.</li>
+                <li data-i18n-html="merian.panel2.item3"><strong>Glosario interactivo:</strong> términos enlazados dentro del contenido.</li>
+                <li data-i18n-html="merian.panel2.item4"><strong>Quiz Engine:</strong> motor de evaluaciones con patrón Strategy.</li>
+                <li data-i18n-html="merian.panel2.item5"><strong>ConsoleNav:</strong> consola de depuración para QA.</li>
+                <li data-i18n-html="merian.panel2.item6"><strong>Audio / Modal Coordinator:</strong> orquestación centralizada de audio y modales.</li>
+              </ul>
             </div>
-        </header>
 
-        <section class="section" id="summary">
-            <div class="section__container">
-                <div class="section__text">
-                    <h2 class="section__title">Professional Summary</h2>
-                    <div class="section__content">
-                        <p class="lead">Systems Engineer with a Master's in Educational Technology and strong digital competencies.</p>
-                        <p>Experienced in engineering leadership, fullstack web development, instructional design, and data analysis. Skilled at integrating technology with education, ensuring accessibility, usability, and functionality in digital solutions.</p>
-                        <p>Career trajectory spans military data analysis, web programming, educational technology consulting, and engineering leadership.</p>
-                    </div>
-                </div>
-                <div class="section__visual">
-                    <div class="model-container" id="model-summary"></div>
-                </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-scorm" aria-labelledby="tab-scorm" tabindex="0" hidden>
+              <h3 data-i18n="merian.panel3.title">Orquestación multimedia, accesibilidad y SCORM</h3>
+              <ul class="feature-list">
+                <li data-i18n="merian.panel3.item1">Coordinación centralizada de audio y modales sin solapamiento de pistas.</li>
+                <li data-i18n="merian.panel3.item2">Subtítulos WebVTT (.vtt) integrados.</li>
+                <li data-i18n="merian.panel3.item3">Pausa automática al cambiar de pestaña para reducir la carga cognitiva.</li>
+                <li data-i18n="merian.panel3.item4">Interoperabilidad dual SCORM 1.2 / 2004.</li>
+                <li data-i18n="merian.panel3.item5">Base de conocimiento técnico de 46 documentos.</li>
+              </ul>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section section--alt" id="experience">
-            <div class="section__container section__container--reverse">
-                <div class="section__visual">
-                    <div class="model-container" id="model-experience"></div>
-                </div>
-                <div class="section__text">
-                    <h2 class="section__title">Work Experience</h2>
-                    <div class="section__content">
-                        <article class="job">
-                            <h3 class="job__title">Engineering Lead</h3>
-                            <p class="job__company">MDC-Mexico Development Center</p>
-                            <ul class="job__list">
-                                <li>Recruited and trained technical teams</li>
-                                <li>Solved complex web and algorithmic challenges</li>
-                                <li>Ensured accessibility and compatibility across browsers and devices</li>
-                                <li>Applied ADA Section 508 and WCAG standards</li>
-                                <li>Directed technical deliverables with precision and attention to detail</li>
-                            </ul>
-                        </article>
+        <p class="cta-row">
+          <a class="btn btn--primary" href="https://meriansco.mggzmn91.workers.dev" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="merian.cta">Ver demo en vivo de Merian (se abre en una nueva pestaña)</span>
+          </a>
+        </p>
+      </div>
+    </section>
 
-                        <article class="job">
-                            <h3 class="job__title">Fullstack Web Developer</h3>
-                            <p class="job__company">MDC-Mexico Development Center</p>
-                            <ul class="job__list">
-                                <li>Developed and enhanced LMS systems using JavaScript, HTML, CSS</li>
-                                <li>Designed responsive layouts for online learning</li>
-                                <li>Supported undocumented systems and improved functionality</li>
-                                <li>Built PHP-based licensing management solutions</li>
-                                <li>Applied SCORM and Captivate standards for e-learning</li>
-                            </ul>
-                        </article>
+    <!-- COMPETENCIAS -->
+    <section class="section" id="competencias" aria-labelledby="competencias-title">
+      <div class="container">
+        <h2 class="section__title" id="competencias-title" data-i18n="skills.title">Competencias clave</h2>
+        <div class="grid grid--cards">
+          <article class="card">
+            <h3 data-i18n="skills.edu.title">Tecnología educativa</h3>
+            <p data-i18n="skills.edu.body">Gestión y soporte de LMS, SCORM 1.2/2004, Adobe Captivate, diseño instruccional, método EXD, gamificación (Gameful Learning) y analítica del aprendizaje.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skills.a11y.title">Accesibilidad, UX e IA</h3>
+            <p data-i18n="skills.a11y.body">Estándares WCAG 2.1 AA, Section 508, ADA, diseño inclusivo, diseño centrado en el usuario (UX), creación multimedia accesible y principios de IA responsable.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skills.dev.title">Desarrollo web</h3>
+            <p data-i18n="skills.dev.body">JavaScript (ES6+), Clean Architecture &amp; SOLID, Observer APIs, HTML5, CSS3, PHP, Laravel, Vue.js, MySQL y desarrollo de recursos interactivos (SCOs).</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skills.lead.title">Liderazgo y gestión</h3>
+            <p data-i18n="skills.lead.body">Liderazgo de equipos de ingeniería, metodologías ágiles, reclutamiento técnico, mentoría, documentación técnica y gestión de presupuestos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                        <article class="job">
-                            <h3 class="job__title">Freelance Educational Technology Specialist</h3>
-                            <p class="job__company">Independent</p>
-                            <ul class="job__list">
-                                <li>Designed instructional sequences and virtual work plans during the pandemic</li>
-                                <li>Integrated pedagogy with digital tools for effective online learning</li>
-                                <li>Applied e-learning methodologies and instructional design frameworks</li>
-                                <li>Delivered adaptable solutions in fully remote contexts</li>
-                            </ul>
-                        </article>
-
-                        <article class="job">
-                            <h3 class="job__title">Web Programmer (Laravel & Vue.js)</h3>
-                            <p class="job__company">Contract Position</p>
-                            <ul class="job__list">
-                                <li>Developed clothing inventory management system</li>
-                                <li>Tracked fabric availability and production phases</li>
-                                <li>Integrated front-end and back-end components for scalability</li>
-                                <li>Translated business requirements into technical solutions</li>
-                            </ul>
-                        </article>
-
-                        <article class="job">
-                            <h3 class="job__title">Honorary Web Developer & Educational Content Designer</h3>
-                            <p class="job__company">Coding School</p>
-                            <ul class="job__list">
-                                <li>Conducted requirements analysis and solution design</li>
-                                <li>Built internal PHP systems and MySQL databases</li>
-                                <li>Created instructional sequences for coding school</li>
-                                <li>Delivered training, workshops, and follow-up for learners</li>
-                                <li>Produced clear technical and educational documentation</li>
-                            </ul>
-                        </article>
-
-                        <article class="job">
-                            <h3 class="job__title">Auxiliary IT Soldier</h3>
-                            <p class="job__company">Mexican Army</p>
-                            <ul class="job__list">
-                                <li>Managed data analysis, databases, and statistical reporting</li>
-                                <li>Conducted large-scale data entry and system maintenance</li>
-                                <li>Tracked personnel across Oaxaca with daily Excel reports</li>
-                                <li>Developed discipline, precision, and operational efficiency</li>
-                            </ul>
-                        </article>
-                    </div>
-                </div>
+    <!-- EXPERIENCIA -->
+    <section class="section section--alt" id="experiencia" aria-labelledby="experiencia-title">
+      <div class="container">
+        <h2 class="section__title" id="experiencia-title" data-i18n="exp.title">Experiencia profesional</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job1.period">Febrero 2026 – Presente</span>
             </div>
-        </section>
-
-        <section class="section" id="education">
-            <div class="section__container">
-                <div class="section__text">
-                    <h2 class="section__title">Education</h2>
-                    <div class="section__content">
-                        <article class="education">
-                            <h3 class="education__title">Master's in Educational Technology</h3>
-                            <p class="education__institution">University</p>
-                            <p>Focused on pedagogical strategies for virtual learning, emphasizing human–computer interaction, usability, security, and functionality.</p>
-                        </article>
-
-                        <article class="education">
-                            <h3 class="education__title">Bachelor's in Computer Systems Engineering</h3>
-                            <p class="education__institution">Web Development Specialization — Final Grade: 91.6</p>
-                            <p>Specialized in web programming and software development in Java, with strong logical–mathematical problem-solving skills.</p>
-                        </article>
-
-                        <article class="education">
-                            <h3 class="education__title">Postgraduate Diploma in Marketing, Advertising, and Social Media</h3>
-                            <p class="education__institution">2018–2019</p>
-                            <p>Emphasis on digital marketing strategies, advertising practices, and the role of social media in organizational communication.</p>
-                        </article>
-
-                        <article class="education">
-                            <h3 class="education__title">Diploma in Digital Resources for the Classroom</h3>
-                            <p class="education__institution">UNIR México (2019)</p>
-                            <p>Social media in education, mobile learning content, gamification, programming and robotics for teachers.</p>
-                        </article>
-
-                        <article class="education">
-                            <h3 class="education__title">Diploma in Fundamentals of the Digital Educational Community</h3>
-                            <p class="education__institution">2019–2020</p>
-                            <p>Big data to information, data protection and privacy, collaborative tools for online education.</p>
-                        </article>
-
-                        <article class="education">
-                            <h3 class="education__title">Diploma in Educational Neurotechnology and Innovation</h3>
-                            <p>Neuroeducation methodologies, cognitive processes, and digital innovation for enhanced learning experiences.</p>
-                        </article>
-                    </div>
-                </div>
-                <div class="section__visual">
-                    <div class="model-container" id="model-education"></div>
-                </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job1.role">Learning Technology Specialist</h3>
+              <p class="timeline__org" data-i18n="exp.job1.org">Independiente / Freelance</p>
+              <ul>
+                <li data-i18n="exp.job1.b1">Diseño y arquitectura de experiencias de aprendizaje digitales, motores híbridos de presentación (Merian Framework), simulaciones ramificadas y contenidos aplicando el método EXD, principios de UX y analítica del aprendizaje.</li>
+                <li data-i18n="exp.job1.b2">Integración de estrategias pedagógicas con estándares internacionales de accesibilidad digital (WCAG 2.1 AA) para garantizar entornos educativos inclusivos y multidispositivo.</li>
+              </ul>
             </div>
-        </section>
+          </li>
 
-        <section class="section section--alt" id="skills">
-            <div class="section__container section__container--reverse">
-                <div class="section__visual">
-                    <div class="model-container" id="model-skills"></div>
-                </div>
-                <div class="section__text">
-                    <h2 class="section__title">Key Skills</h2>
-                    <div class="section__content">
-                        <div class="skills-grid">
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Leadership & Management</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Engineering Leadership</span>
-                                    <span class="skill-tag">Team Management</span>
-                                    <span class="skill-tag">Technical Training</span>
-                                    <span class="skill-tag">Project Direction</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Web Development</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">JavaScript</span>
-                                    <span class="skill-tag">HTML/CSS</span>
-                                    <span class="skill-tag">PHP</span>
-                                    <span class="skill-tag">Laravel</span>
-                                    <span class="skill-tag">Vue.js</span>
-                                    <span class="skill-tag">MySQL</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Educational Technology</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Instructional Design</span>
-                                    <span class="skill-tag">SCORM Standards</span>
-                                    <span class="skill-tag">Captivate</span>
-                                    <span class="skill-tag">LMS Development</span>
-                                    <span class="skill-tag">E-learning Methodologies</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Accessibility & Standards</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">ADA Section 508</span>
-                                    <span class="skill-tag">WCAG Compliance</span>
-                                    <span class="skill-tag">Cross-browser Compatibility</span>
-                                    <span class="skill-tag">Responsive Design</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Data & Analysis</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Data Analysis</span>
-                                    <span class="skill-tag">Statistical Reporting</span>
-                                    <span class="skill-tag">Excel</span>
-                                    <span class="skill-tag">Data Visualization</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-category">
-                                <h3 class="skill-category__title">Communication</h3>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Technical Documentation</span>
-                                    <span class="skill-tag">Training Delivery</span>
-                                    <span class="skill-tag">Workshop Facilitation</span>
-                                    <span class="skill-tag">Digital Pedagogy</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job2.period">Noviembre 2023 – Febrero 2026</span>
             </div>
-        </section>
-
-        <section class="section" id="contact">
-            <div class="section__container">
-                <div class="section__text">
-                    <h2 class="section__title">Get in Touch</h2>
-                    <div class="section__content">
-                        <p class="lead">Ready to collaborate on innovative educational technology solutions or discuss engineering leadership opportunities.</p>
-                        
-                        <div class="contact-grid">
-                            <a href="mailto:mggzmn91@gmail.com" class="contact-card">
-                                <span class="contact-card__icon">📧</span>
-                                <div class="contact-card__content">
-                                    <span class="contact-card__label">Email</span>
-                                    <span class="contact-card__value">mggzmn91@gmail.com</span>
-                                </div>
-                            </a>
-
-                            <a href="tel:9512099473" class="contact-card">
-                                <span class="contact-card__icon">📱</span>
-                                <div class="contact-card__content">
-                                    <span class="contact-card__label">Phone</span>
-                                    <span class="contact-card__value">951-209-9473</span>
-                                </div>
-                            </a>
-
-                            <a href="https://www.linkedin.com/in/mariana-guzman-mggzmn" target="_blank" rel="noopener noreferrer" class="contact-card">
-                                <span class="contact-card__icon">💼</span>
-                                <div class="contact-card__content">
-                                    <span class="contact-card__label">LinkedIn</span>
-                                    <span class="contact-card__value">mariana-guzman-mggzmn</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="section__visual">
-                    <div class="model-container" id="model-contact"></div>
-                </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job2.role">Engineering Lead</h3>
+              <p class="timeline__org" data-i18n="exp.job2.org">Mexico Development Center</p>
+              <ul>
+                <li data-i18n="exp.job2.b1">Liderazgo, formación y mentoría de equipos técnicos, participando activamente en procesos de reclutamiento, entrevistas, selección y desarrollo profesional.</li>
+                <li data-i18n="exp.job2.b2">Análisis técnico y resolución de incidencias en plataformas LMS para optimizar su rendimiento, usabilidad y experiencia de usuario.</li>
+                <li data-i18n="exp.job2.b3">Desarrollo de experiencias de aprendizaje interactivas y responsivas (JavaScript, HTML, CSS), asegurando la compatibilidad entre navegadores y el cumplimiento de criterios WCAG y Section 508.</li>
+              </ul>
             </div>
-        </section>
+          </li>
 
-        <footer class="footer">
-            <p>&copy; 2024 Mariana Guzmán. All rights reserved.</p>
-        </footer>
-    </main>
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job3.period">Febrero 2021 – Noviembre 2023</span>
+            </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job3.role">Full Stack Web Developer</h3>
+              <p class="timeline__org" data-i18n="exp.job3.org">Mexico Development Center</p>
+              <ul>
+                <li data-i18n="exp.job3.b1">Asunción del soporte, mantenimiento técnico y estabilización de una plataforma LMS de terceros y sus recursos educativos interactivos (SCOs) ante la ausencia de documentación previa.</li>
+                <li data-i18n="exp.job3.b2">Desarrollo de interfaces responsivas y funcionalidades en PHP para la gestión de licencias de cursos, integrando estándares SCORM y Adobe Captivate.</li>
+                <li data-i18n="exp.job3.b3">Ejecución de auditorías y mejoras de accesibilidad digital bajo requisitos de Section 508 y compatibilidad multidispositivo.</li>
+              </ul>
+            </div>
+          </li>
 
-    <script src="script.js" type="module"></script>
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job4.period">Diciembre 2020 – Febrero 2021</span>
+            </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job4.role">Freelance Educational Technology Specialist</h3>
+              <p class="timeline__org" data-i18n="exp.job4.org">Consultoría Independiente</p>
+              <ul>
+                <li data-i18n="exp.job4.b1">Consultoría en educación digital para la transición de procesos de enseñanza a entornos virtuales, diseñando secuencias didácticas y planes de trabajo accesibles centrados en el estudiante.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job5.period">Noviembre 2019 – Abril 2020</span>
+            </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job5.role">Web Programmer (Laravel &amp; Vue.js)</h3>
+              <p class="timeline__org" data-i18n="exp.job5.org">Ideas Eficientes DC SA de CV (Guadalajara)</p>
+              <ul>
+                <li data-i18n="exp.job5.b1">Desarrollo Full Stack (Laravel, Vue.js) de un sistema de gestión de inventario para la industria textil, optimizando el seguimiento desde el corte hasta el producto terminado mediante interfaces responsivas.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job6.period">Enero 2019 – Octubre 2019</span>
+            </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job6.role">Honorary Web Developer &amp; Educational Content Designer</h3>
+              <p class="timeline__org" data-i18n="exp.job6.org">Coord. Gral. de Inclusión Educativa e Innovación (CDMX)</p>
+              <ul>
+                <li data-i18n="exp.job6.b1">Desarrollo de un sistema interno en PHP y MySQL para la gestión operativa de la organización.</li>
+                <li data-i18n="exp.job6.b2">Diseño de secuencias didácticas, elaboración de documentación técnica accesible e impartición de talleres prácticos para una escuela de programación.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__period" data-i18n="exp.job7.period">Septiembre 2017 – Julio 2018</span>
+            </div>
+            <div class="timeline__content">
+              <h3 data-i18n="exp.job7.role">Auxiliar de Informática</h3>
+              <p class="timeline__org" data-i18n="exp.job7.org">Secretaría de la Defensa Nacional (SEDENA · Oaxaca)</p>
+              <ul>
+                <li data-i18n="exp.job7.b1">Gestión de bases de datos, mantenimiento de sistemas y consolidación de grandes volúmenes de información del personal estatal mediante reportes estadísticos en Excel.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN ACADÉMICA -->
+    <section class="section" id="formacion" aria-labelledby="formacion-title">
+      <div class="container">
+        <h2 class="section__title" id="formacion-title" data-i18n="edu.title">Formación académica</h2>
+        <ul class="education-list">
+          <li class="education-item">
+            <h3 data-i18n="edu.item1.title">Maestría en Tecnología Educativa y Competencias Digitales</h3>
+            <p class="education-item__meta" data-i18n="edu.item1.meta">UNIR México · 2019 – 2020</p>
+          </li>
+          <li class="education-item">
+            <h3 data-i18n="edu.item2.title">Diplomatura en Neurotecnología Educativa e Innovación</h3>
+            <p class="education-item__meta" data-i18n="edu.item2.meta">UNIR México · 2020</p>
+          </li>
+          <li class="education-item">
+            <h3 data-i18n="edu.item3.title">Diplomatura en Fundamentos de la Comunidad Educativa Digital</h3>
+            <p class="education-item__meta" data-i18n="edu.item3.meta">UNIR México · 2019 – 2020</p>
+          </li>
+          <li class="education-item">
+            <h3 data-i18n="edu.item4.title">Diplomatura en Recursos Digitales para el Aula</h3>
+            <p class="education-item__meta" data-i18n="edu.item4.meta">UNIR México · 2019</p>
+          </li>
+          <li class="education-item">
+            <h3 data-i18n="edu.item5.title">Diploma en Marketing, Publicidad y Social Media</h3>
+            <p class="education-item__meta" data-i18n="edu.item5.meta">ENEB · 2018 – 2019</p>
+          </li>
+          <li class="education-item">
+            <h3 data-i18n="edu.item6.title">Ingeniería en Sistemas Computacionales</h3>
+            <p class="education-item__meta" data-i18n="edu.item6.meta">Especialidad en Desarrollo Web</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICACIONES -->
+    <section class="section section--alt" id="certificaciones" aria-labelledby="certificaciones-title">
+      <div class="container">
+        <h2 class="section__title" id="certificaciones-title" data-i18n="cert.title">Licencias y certificaciones</h2>
+
+        <div class="filters" role="group" aria-label="Filtrar certificaciones por categoría" data-i18n-aria-label="cert.filterLabel">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="cert.filter.all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="lxd" aria-pressed="false" data-i18n="cert.filter.lxd">Diseño instruccional, LXD y accesibilidad</button>
+          <button type="button" class="filter-btn" data-filter="dev" aria-pressed="false" data-i18n="cert.filter.dev">Desarrollo web, IA y gestión</button>
+        </div>
+
+        <p class="filters__status" role="status" aria-live="polite" id="filter-status"></p>
+
+        <ul class="cert-list" id="cert-list">
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c1.title">Google UX Design Professional Certificate (v.3)</h3>
+            <p class="cert-item__meta" data-i18n="cert.c1.meta">Coursera · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c2.title">Learning Experience Design: Orientation to the Profession</h3>
+            <p class="cert-item__meta" data-i18n="cert.c2.meta">University of Michigan · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c3.title">Create Video, Audio and Infographics for Online Learning</h3>
+            <p class="cert-item__meta" data-i18n="cert.c3.meta">Macquarie University · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c4.title">An Introduction to Accessibility and Inclusive Design</h3>
+            <p class="cert-item__meta" data-i18n="cert.c4.meta">University of Illinois Urbana-Champaign · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c5.title">Instructional Design Foundations and Applications</h3>
+            <p class="cert-item__meta" data-i18n="cert.c5.meta">University of Illinois Urbana-Champaign · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c6.title">Diseño Instruccional para el Aprendizaje Activo</h3>
+            <p class="cert-item__meta" data-i18n="cert.c6.meta">Tecnológico de Monterrey · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c7.title">Modelos de Diseño Instruccional para Ambientes Digitales</h3>
+            <p class="cert-item__meta" data-i18n="cert.c7.meta">Tecnológico de Monterrey · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c8.title">GL101x: Leading Change — Go Beyond Gamification with Gameful Learning</h3>
+            <p class="cert-item__meta" data-i18n="cert.c8.meta">University of Michigan · 2026</p>
+          </li>
+          <li class="cert-item" data-category="lxd">
+            <h3 data-i18n="cert.c9.title">Mejores Prácticas en la Enseñanza Online y el Nuevo Rol del Educador</h3>
+            <p class="cert-item__meta" data-i18n="cert.c9.meta">IE Foundation · 2020</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c10.title">Responsible AI: Applying AI Principles with Google Cloud</h3>
+            <p class="cert-item__meta" data-i18n="cert.c10.meta">Google Cloud · 2026</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c11.title">Gestión de Proyectos con Metodologías Ágiles</h3>
+            <p class="cert-item__meta" data-i18n="cert.c11.meta">Fundación Telefónica · 2021</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c12.title">Conviértete en Desarrollador Web Full-Stack</h3>
+            <p class="cert-item__meta" data-i18n="cert.c12.meta">LinkedIn Learning · 2020</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c13.title">JavaScript Algorithms and Data Structures</h3>
+            <p class="cert-item__meta" data-i18n="cert.c13.meta">freeCodeCamp · 2020</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c14.title">Responsive Web Design</h3>
+            <p class="cert-item__meta" data-i18n="cert.c14.meta">freeCodeCamp · 2020</p>
+          </li>
+          <li class="cert-item" data-category="dev">
+            <h3 data-i18n="cert.c15.title">Fundamentos de Marketing Digital</h3>
+            <p class="cert-item__meta" data-i18n="cert.c15.meta">Google España · 2017</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTO / FOOTER -->
+  <footer class="site-footer" id="contacto">
+    <div class="container footer__inner">
+      <h2 class="footer__title" data-i18n="footer.title">Contacto</h2>
+      <p class="footer__lead" data-i18n="footer.lead">Disponible para colaborar en proyectos de e-learning, accesibilidad digital y desarrollo de experiencias de aprendizaje.</p>
+      <ul class="footer__links">
+        <li>
+          <a href="mailto:mggzmn91@gmail.com" data-i18n="footer.email">Enviar correo a mggzmn91@gmail.com</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/mariana-guzman-mggzmn" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="footer.linkedin">Perfil de LinkedIn (se abre en una nueva pestaña)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://mggzmn.github.io/cv_mariana/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="footer.portfolio">Portafolio en GitHub Pages (se abre en una nueva pestaña)</span>
+          </a>
+        </li>
+      </ul>
+      <p class="footer__legal">
+        <span data-i18n="footer.rights">© 2026 Mariana G. Guzmán García. Todos los derechos reservados.</span>
+      </p>
+      <p class="footer__a11y" data-i18n="footer.a11y">Diseñado conforme a WCAG 2.1 nivel AA.</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
