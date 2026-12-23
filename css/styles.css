@@ -57,8 +57,12 @@
     --font-ui:      "Plus Jakarta Sans", system-ui, sans-serif;
     --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
-    /* ── Fluid type scale ── */
-    --text-hero:   clamp(2.75rem, 6vw, 4.5rem);
+    /* ── Fluid type scale ──
+       The hero step combines a rem and a vw part in its preferred term so it
+       keeps scaling with the root font-size (large-text preference / browser
+       zoom) while staying fluid. A pure `vw` preferred term is decoupled from
+       the root font-size and would ignore the preference entirely. */
+    --text-hero:   clamp(2.75rem, 1.5rem  + 3.5vw, 4.5rem);
     --text-h2:     clamp(1.5rem,  2.5vw, 2rem);
     --text-h3:     clamp(1.1rem,  1.5vw, 1.3rem);
     --text-body:   clamp(0.925rem,1vw,  1rem);
@@ -118,8 +122,6 @@
     --shadow-md:  0 2px 4px oklch(0% 0 0 / 0.30), 0 12px 32px oklch(0% 0 0 / 0.30);
     --shadow-lg:  0 4px 8px oklch(0% 0 0 / 0.25), 0 24px 56px oklch(0% 0 0 / 0.35);
   }
-
-  html.is-large-text { font-size: 118.75%; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -134,6 +136,10 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+
+  /* Large-text preference — must live in this layer to win over the html
+     font-size above (a lower layer can never override a higher one). */
+  html.is-large-text { font-size: 118.75%; }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -1340,18 +1346,22 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
+/* Reduced motion
+   Kept inside a cascade layer: unlayered rules always beat layered ones, so an
+   unlayered override here would silently outrank every theme/component rule. */
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
