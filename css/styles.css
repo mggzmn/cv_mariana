@@ -190,6 +190,12 @@
     padding-top: calc(var(--sp-6) + 2.5rem); /* below toolbar */
     gap: var(--gap);
 
+    /* Mobile: the toolbar wraps and becomes in-flow (sticky), so the fixed
+       strip offset reserved above the content is no longer needed. */
+    @media (width < 640px) {
+      padding-top: var(--sp-6);
+    }
+
     @media (width >= 900px) {
       grid-template-columns: var(--aside-w) 1fr;
       padding-top: calc(var(--sp-5) + 2.5rem);
@@ -331,6 +337,26 @@
     font-size: var(--text-micro);
     font-family: var(--font-mono);
   }
+
+  /* Mobile: the five labelled controls cannot fit a 320px strip, so the strip
+     wraps onto multiple rows instead of overflowing or clipping its labels.
+     It switches from `fixed` to `sticky` (in-flow) so its variable height never
+     covers the page content, removing the need for a hard-coded offset. */
+  @media (width < 640px) {
+    .toolbar {
+      position: sticky;
+      height: auto;
+      min-height: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-content: center;
+      row-gap: var(--sp-1);
+      padding-block: var(--sp-1);
+    }
+
+    .toolbar__prefs,
+    .toolbar__actions { justify-content: center; }
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -433,13 +459,15 @@
     line-height: 1.65;
     color: var(--ink-muted);
     max-width: 38ch;
-    display: -webkit-box;
-    -webkit-line-clamp: 6;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow-wrap: break-word;
 
+    /* Clamp is a desktop-only affordance for the fixed-height sticky rail.
+       On mobile the bio is normal flow and must render in full, never clipped. */
     @media (width >= 900px) {
-      display: -webkit-box; /* intentional truncation for sidebar */
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   }
 
@@ -644,10 +672,11 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-ghost);
-    white-space: nowrap;
+    overflow-wrap: break-word;
     padding-top: 0.4rem; /* align with role text baseline */
 
     @media (width >= 640px) {
+      white-space: nowrap;
       text-align: right;
       flex-direction: column;
       align-items: flex-end;
@@ -727,10 +756,11 @@
     padding: 0.4rem 0.8rem;
     border: 1px solid var(--rule);
     border-radius: var(--r-sm);
-    white-space: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
     transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease,
                 background-color var(--dur-fast) ease;
-    flex-shrink: 0;
 
     &:hover {
       color: var(--accent);
@@ -897,7 +927,9 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-ghost);
-    white-space: nowrap;
+    overflow-wrap: break-word;
+
+    @media (width >= 640px) { white-space: nowrap; }
   }
 
   /* ── Language bars ── */
@@ -1118,12 +1150,17 @@
 
   .cert-item {
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    gap: var(--sp-3) var(--sp-5);
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
     padding-block: var(--sp-3);
     border-top: 1px solid var(--rule);
     transition: background-color var(--dur-base) ease;
+
+    @media (width >= 640px) {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: var(--sp-3) var(--sp-5);
+    }
 
     &[hidden] { display: none; }
 
@@ -1140,14 +1177,18 @@
     transition: color var(--dur-fast) ease;
     max-width: 52ch;
     line-height: 1.4;
+    min-width: 0;
   }
 
   .cert-item__foot {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    justify-content: flex-end;
+    justify-content: flex-start;
     flex-wrap: wrap;
+    min-width: 0;
+
+    @media (width >= 640px) { justify-content: flex-end; }
   }
 
   .cert-item__issuer {
@@ -1155,7 +1196,8 @@
     font-size: var(--text-micro);
     letter-spacing: 0.04em;
     color: var(--ink-ghost);
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .cert-item__badge {
@@ -1265,6 +1307,13 @@
     z-index: 90;
     background-color: var(--rule);
     pointer-events: none;
+
+    /* Mobile: the toolbar wraps, so anchor the progress line to the viewport
+       top (above the in-flow sticky strip) instead of a fixed 2.5rem offset. */
+    @media (width < 640px) {
+      top: 0;
+      z-index: 110;
+    }
   }
 
   .reading-progress__fill {
