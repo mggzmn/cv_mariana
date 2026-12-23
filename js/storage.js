@@ -1,0 +1,61 @@
+// js/storage.js
+// Persistence layer — localStorage, JSON export/import.
+// ES2024 module. Zero legacy APIs.
+
+const STORAGE_KEY = "mg-cv-data";
+
+let _saveTimer = null;
+
+export const Storage = {
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return structuredClone(JSON.parse(raw));
+    } catch {
+      return null;
+    }
+  },
+
+  save(data) {
+    clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(() => {
+      try {
+        const clone = structuredClone(data);
+        clone.meta.lastSaved = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+      } catch {
+        // Storage unavailable (private mode, quota exceeded) — silent fail.
+      }
+    }, 300);
+  },
+
+  clear() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // silent fail
+    }
+  },
+
+  exportJSON(data) {
+    const clone = structuredClone(data);
+    const blob = new Blob([JSON.stringify(clone, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = Object.assign(document.createElement("a"), {
+      href: url,
+      download: `cv-mariana-${new Date().toISOString().slice(0, 10)}.json`,
+    });
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  },
+
+  async importJSON(file) {
+    const text = await file.text();
+    return JSON.parse(text);
+  },
+};
