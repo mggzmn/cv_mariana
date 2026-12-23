@@ -66,10 +66,12 @@ export const Renderer = {
     state.experience.forEach((job, idx) => {
       const li = document.createElement("li");
       li.className = "exp-item";
-      if (idx === 0) li.dataset.current = "";
 
       const role   = lang === "en" ? job.role.en : job.role.es;
       const period = I18n.formatPeriod(job.period.start, job.period.end, lang);
+      const badge  = idx === 0
+        ? `<span class="exp-item__badge">${I18n.t("exp.current")}</span>`
+        : "";
 
       const bulletsHTML = job.bullets
         .map(b => `<li>${lang === "en" ? b.en : b.es}</li>`)
@@ -81,7 +83,10 @@ export const Renderer = {
           <p class="exp-item__org">${job.org}</p>
           <ul class="exp-item__bullets">${bulletsHTML}</ul>
         </div>
-        <time class="exp-item__period">${period}</time>
+        <div class="exp-item__period">
+          <time>${period}</time>
+          ${badge}
+        </div>
       `;
       frag.appendChild(li);
     });
@@ -97,8 +102,8 @@ export const Renderer = {
     const sub = document.getElementById("project-subtitle");
     if (sub) sub.textContent = lang === "en" ? project.subtitleEn : project.subtitleEs;
 
-    const cta = document.getElementById("project-cta");
-    if (cta) cta.textContent = I18n.t("project.cta");
+    const ctaLabel = document.getElementById("project-cta-label");
+    if (ctaLabel) ctaLabel.textContent = I18n.t("project.cta");
 
     // Stack chips
     const stackEl = document.getElementById("project-stack");

@@ -7,6 +7,87 @@ import { Storage }  from "./storage.js";
 import { I18n }     from "./i18n.js";
 import { Renderer } from "./render.js";
 
+// ─── Notifications ────────────────────────────────────────────────────────────
+// Single source of truth for user feedback.
+// Visual toast is decorative (aria-hidden); the #live-region carries the
+// screen-reader announcement so nothing is announced twice.
+const Notifications = {
+  toastEl: null,
+  liveEl: null,
+  timer: null,
+
+  init() {
+    this.toastEl = document.getElementById("toast");
+    this.liveEl  = document.getElementById("live-region");
+  },
+
+  /**
+   * Announces `message` to assistive tech through the polite live region.
+   * Blanking first (across two frames) forces repeat messages to re-announce.
+   * @param {string} message
+   */
+  announce(message) {
+    const el = this.liveEl;
+    if (!el) return;
+    el.textContent = "";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { el.textContent = message; });
+    });
+  },
+
+  /**
+   * Shows the transient visual toast and announces the same message.
+   * @param {string} message
+   * @param {"info" | "error"} [type]
+   */
+  notify(message, type = "info") {
+    const el = this.toastEl;
+    if (el) {
+      el.textContent = message;
+      el.dataset.type = type;
+      const hasPopover = "showPopover" in el;
+      if (hasPopover) {
+        try { el.showPopover(); } catch { /* already open */ }
+      } else {
+        el.classList.remove("toast--hidden");
+        el.classList.add("toast--visible");
+      }
+
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => {
+        if (hasPopover) {
+          try { el.hidePopover(); } catch { /* already closed */ }
+        } else {
+          el.classList.remove("toast--visible");
+          el.classList.add("toast--hidden");
+        }
+      }, 3000);
+    }
+    this.announce(message);
+  },
+
+  destroy() {
+    clearTimeout(this.timer);
+  },
+};
+
+// ─── Preference labels ────────────────────────────────────────────────────────
+// The theme/size buttons describe the NEXT available action, derived from the
+// live DOM state + current language. Called after every state or language change.
+function refreshPreferenceLabels() {
+  const themeLabel = document.querySelector("[data-theme-label]");
+  if (themeLabel) {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    themeLabel.textContent = I18n.t(isDark ? "prefs.theme.toLight" : "prefs.theme.toDark");
+  }
+
+  const sizeLabel = document.querySelector("[data-size-label]");
+  if (sizeLabel) {
+    const isLarge = document.documentElement.classList.contains("is-large-text");
+    sizeLabel.textContent = I18n.t(isLarge ? "prefs.size.toNormal" : "prefs.size.toLarge");
+  }
+}
+
 // ─── Theme ───────────────────────────────────────────────────────────────────
 function ThemeController(state) {
   const btn = document.getElementById("theme-toggle");
@@ -23,6 +104,7 @@ function ThemeController(state) {
     const resolved = resolve(theme);
     document.documentElement.dataset.theme = resolved;
     btn.setAttribute("aria-pressed", String(resolved === "dark"));
+    refreshPreferenceLabels();
   }
 
   apply(state.meta.theme);
@@ -33,10 +115,10 @@ function ThemeController(state) {
     state.meta.theme = next;
     apply(next);
     Storage.save(state);
-    window.showToast?.(I18n.t(next === "dark" ? "toast.theme.dark" : "toast.theme.light"));
+    Notifications.notify(I18n.t(next === "dark" ? "toast.theme.dark" : "toast.theme.light"));
   }, { signal: ac.signal });
 
-  mq.addEventListener("change", (e) => {
+  mq.addEventListener("change", () => {
     if (state.meta.theme === "auto") apply("auto");
   }, { signal: ac.signal });
 
@@ -53,6 +135,7 @@ function TextSizeController(state) {
   function apply(isLarge) {
     document.documentElement.classList.toggle("is-large-text", isLarge);
     btn.setAttribute("aria-pressed", String(isLarge));
+    refreshPreferenceLabels();
   }
 
   apply(state.meta.textSize === "large");
@@ -62,7 +145,7 @@ function TextSizeController(state) {
     state.meta.textSize = next ? "large" : "normal";
     apply(next);
     Storage.save(state);
-    window.showToast?.(I18n.t(next ? "toast.size.large" : "toast.size.normal"));
+    Notifications.notify(I18n.t(next ? "toast.size.large" : "toast.size.normal"));
   }, { signal: ac.signal });
 
   return () => ac.abort();
@@ -76,14 +159,15 @@ function LangController(state) {
     state.meta.lang = lang;
     I18n.setLang(lang);
     Renderer.renderAll(state);
-    // Re-init tabs after re-render
     TabsController();
+    refreshPreferenceLabels();
     document.querySelectorAll("[data-lang]").forEach(btn => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
     Storage.save(state);
-    document.dispatchEvent(new CustomEvent("cv:langchange", { detail: { lang }, bubbles: true }));
-    window.showToast?.(I18n.t(`toast.lang.${lang}`));
+    // Notify view-level listeners (e.g. cert filter) that the DOM was rebuilt.
+    document.dispatchEvent(new CustomEvent("cv:rerender", { detail: { lang }, bubbles: true }));
+    Notifications.notify(I18n.t(`toast.lang.${lang}`));
   }
 
   document.addEventListener("click", (e) => {
@@ -126,7 +210,7 @@ function ScrollController() {
         navLinks.forEach(a => {
           const isActive = a.getAttribute("href") === `#${entry.target.id}`;
           a.classList.toggle("is-active", isActive);
-          isActive ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+          isActive ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
         });
       });
     }, { threshold: 0.3, rootMargin: "-20% 0px -60% 0px" });
@@ -212,7 +296,7 @@ function TabsController() {
 }
 
 // ─── Cert filter ──────────────────────────────────────────────────────────────
-function FilterController(state) {
+function FilterController() {
   const root   = document.querySelector(".cert-filters");
   const status = document.getElementById("filter-status");
   const ac     = new AbortController();
@@ -252,48 +336,12 @@ function FilterController(state) {
     }, { signal: ac.signal });
   }
 
-  document.addEventListener("cv:langchange", () => {
-    const count = document.querySelectorAll(".cert-item:not([hidden])").length;
-    announce(count);
-  }, { signal: ac.signal });
+  // Re-apply the active filter after any full re-render (language / import),
+  // otherwise freshly rebuilt items would all reappear unfiltered.
+  document.addEventListener("cv:rerender", () => applyFilter(activeFilter), { signal: ac.signal });
 
   applyFilter("all");
   return () => ac.abort();
-}
-
-// ─── Toast (Popover API) ──────────────────────────────────────────────────────
-function ToastController() {
-  const toastEl = document.getElementById("toast");
-  let timer = null;
-  const hasPopover = toastEl && "showPopover" in toastEl;
-
-  window.showToast = (msg, type = "info") => {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.dataset.type = type;
-
-    if (hasPopover) {
-      try { toastEl.showPopover(); } catch { /* already open */ }
-    } else {
-      toastEl.classList.remove("toast--hidden");
-      toastEl.classList.add("toast--visible");
-    }
-
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (hasPopover) {
-        try { toastEl.hidePopover(); } catch { /* already closed */ }
-      } else {
-        toastEl.classList.remove("toast--visible");
-        toastEl.classList.add("toast--hidden");
-      }
-    }, 3000);
-  };
-
-  return () => {
-    clearTimeout(timer);
-    window.showToast = undefined;
-  };
 }
 
 // ─── Print ────────────────────────────────────────────────────────────────────
@@ -310,10 +358,9 @@ function ExportController(state) {
   const btn = document.getElementById("btn-export");
   if (!btn) return () => {};
   const ac = new AbortController();
-  btn.addEventListener("click", async () => {
-    const { Storage } = await import("./storage.js");
+  btn.addEventListener("click", () => {
     Storage.exportJSON(state);
-    window.showToast?.(I18n.t("toast.export.ok"));
+    Notifications.notify(I18n.t("toast.export.ok"));
   }, { signal: ac.signal });
   return () => ac.abort();
 }
@@ -339,14 +386,15 @@ function ImportController(state) {
     const file = input.files?.[0];
     if (!file) return;
     try {
-      const { Storage } = await import("./storage.js");
       const imported = await Storage.importJSON(file);
       Object.assign(state, imported);
       Renderer.renderAll(state);
+      TabsController();
       Storage.save(state);
-      window.showToast?.(I18n.t("toast.import.ok"));
+      document.dispatchEvent(new CustomEvent("cv:rerender", { bubbles: true }));
+      Notifications.notify(I18n.t("toast.import.ok"));
     } catch {
-      window.showToast?.(I18n.t("toast.import.error"), "error");
+      Notifications.notify(I18n.t("toast.import.error"), "error");
     }
     input.value = "";
   }, { signal: ac.signal });
@@ -354,13 +402,13 @@ function ImportController(state) {
   return () => { ac.abort(); input.remove(); };
 }
 
-// ─── 3D Model (pause off-screen, respect reduced-motion) ──────────────────────
+// ─── 3D Models — async lifecycle, off-screen pause, reduced-motion ────────────
 function Model3DController() {
-  const mq     = window.matchMedia("(prefers-reduced-motion: reduce)");
   const models = document.querySelectorAll("model-viewer");
   if (!models.length) return () => {};
 
   const ac = new AbortController();
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function pause(m) {
     m.removeAttribute("auto-rotate");
@@ -373,8 +421,15 @@ function Model3DController() {
     if (typeof m.play === "function") m.play();
   }
 
-  if (mq.matches) { models.forEach(pause); return () => {}; }
-  if (!("IntersectionObserver" in window)) return () => {};
+  // Load lifecycle: CSS dims while loading and hides failed assets (graceful fallback).
+  models.forEach(m => {
+    m.dataset.state = "loading";
+    m.addEventListener("load",  () => { m.dataset.state = "ready"; },  { signal: ac.signal });
+    m.addEventListener("error", () => { m.dataset.state = "failed"; }, { signal: ac.signal });
+  });
+
+  if (mq.matches) { models.forEach(pause); return () => ac.abort(); }
+  if (!("IntersectionObserver" in window)) return () => ac.abort();
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => e.isIntersecting ? resume(e.target) : pause(e.target));
@@ -391,15 +446,16 @@ function Model3DController() {
 // ─── Main export ──────────────────────────────────────────────────────────────
 export const Controllers = {
   init(state) {
+    Notifications.init();
     const cleanups = [
-      ToastController(),
+      () => Notifications.destroy(),
       ThemeController(state),
       TextSizeController(state),
       LangController(state),
       ScrollController(),
       RevealController(),
       TabsController(),
-      FilterController(state),
+      FilterController(),
       PrintController(),
       ExportController(state),
       ImportController(state),

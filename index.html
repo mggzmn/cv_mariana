@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mariana G. Guzmán García — Learning Technology & Accessibility Specialist. Portafolio interactivo y currículum web.">
   <meta name="author" content="Mariana G. Guzmán García">
-  <meta name="theme-color" content="oklch(97% 0.008 80)" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="oklch(12% 0.012 260)" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#04060a" media="(prefers-color-scheme: dark)">
   <title>Mariana G. Guzmán García — Learning Technology & Accessibility Specialist</title>
 
   <!-- Typography: Instrument Serif · Plus Jakarta Sans · JetBrains Mono -->
@@ -23,35 +23,37 @@
 <body>
 
   <!-- Skip navigation -->
-  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido-principal" data-i18n="skip">Saltar al contenido</a>
 
-  <!-- Reading progress (decorative, aria-hidden) -->
-  <div class="reading-progress" aria-hidden="true" role="presentation">
+  <!-- Reading progress (decorative) -->
+  <div class="reading-progress" aria-hidden="true">
     <div class="reading-progress__fill"></div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
        GLOBAL TOOLBAR — fixed top strip
   ═══════════════════════════════════════════════════════════════════ -->
-  <div class="toolbar" role="toolbar" aria-label="Preferencias y acciones">
+  <div class="toolbar" role="toolbar" aria-label="Preferencias y acciones"
+       data-i18n-aria-label="toolbar.label">
 
     <div class="toolbar__prefs">
-      <!-- Theme toggle -->
-      <button type="button" class="toolbar__btn" id="theme-toggle"
-              aria-pressed="false" data-i18n="prefs.theme">
+      <!-- Theme toggle — label reflects the NEXT action, set by ThemeController -->
+      <button type="button" class="toolbar__btn" id="theme-toggle" aria-pressed="false">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="5"/>
           <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
         </svg>
-        <span>Oscuro</span>
+        <span data-theme-label></span>
       </button>
 
-      <!-- Text size -->
-      <button type="button" class="toolbar__btn" id="text-toggle"
-              aria-pressed="false" data-i18n="prefs.size">A+</button>
+      <!-- Text size — label reflects the NEXT action, set by TextSizeController -->
+      <button type="button" class="toolbar__btn" id="text-toggle" aria-pressed="false">
+        <span data-size-label></span>
+      </button>
 
       <!-- Language -->
-      <div class="toolbar__lang" role="group" aria-label="Idioma">
+      <div class="toolbar__lang" role="group" aria-label="Idioma"
+           data-i18n-aria-label="prefs.langGroup">
         <button type="button" class="toolbar__lang-btn" data-lang="es"
                 aria-pressed="true" lang="es">ES</button>
         <span class="toolbar__lang-sep" aria-hidden="true">/</span>
@@ -61,23 +63,23 @@
     </div>
 
     <div class="toolbar__actions">
-      <button type="button" class="toolbar__btn" id="btn-print" data-i18n="action.print">
+      <button type="button" class="toolbar__btn" id="btn-print">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
         </svg>
-        <span>PDF</span>
+        <span data-i18n="action.print">Imprimir / PDF</span>
       </button>
-      <button type="button" class="toolbar__btn" id="btn-export" data-i18n="action.export">
+      <button type="button" class="toolbar__btn" id="btn-export">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span>JSON</span>
+        <span data-i18n="action.export">Exportar JSON</span>
       </button>
-      <button type="button" class="toolbar__btn" id="btn-import" data-i18n="action.import">
+      <button type="button" class="toolbar__btn" id="btn-import">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
         </svg>
-        <span>Import</span>
+        <span data-i18n="action.import">Importar JSON</span>
       </button>
     </div>
   </div>
@@ -87,16 +89,17 @@
        Left col (sticky): identity + bio + nav
        Right col (scroll): editorial content stream
   ═══════════════════════════════════════════════════════════════════ -->
-  <div class="cv-grid" id="main">
+  <div class="cv-grid">
 
     <!-- ── LEFT COLUMN: Identity ──────────────────────────────────── -->
-    <aside class="cv-aside" aria-label="Identidad y navegación">
+    <aside class="cv-aside" aria-label="Identidad y contacto"
+           data-i18n-aria-label="aside.label">
 
       <!-- Identity block -->
-      <div class="identity">
+      <header class="identity">
         <div class="identity__status">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-label" id="header-availability" data-i18n="hero.available">Disponible para proyectos</span>
+          <span class="status-label" id="header-availability">Disponible para proyectos</span>
         </div>
 
         <h1 class="identity__name" id="hero-title">
@@ -110,7 +113,7 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span id="header-location">Oaxaca de Juárez, México</span>
         </p>
-      </div>
+      </header>
 
       <!-- Bio summary -->
       <p class="aside-bio" id="summary-text"></p>
@@ -136,7 +139,8 @@
       </address>
 
       <!-- Section navigation -->
-      <nav class="aside-nav" aria-label="Secciones del currículum">
+      <nav class="aside-nav" aria-label="Secciones del currículum"
+           data-i18n-aria-label="nav.label">
         <ul role="list">
           <li><a href="#sobre-mi"        class="aside-nav__link" data-i18n="nav.about">Sobre mí</a></li>
           <li><a href="#experiencia"     class="aside-nav__link" data-i18n="nav.experience">Experiencia</a></li>
@@ -159,8 +163,7 @@
           camera-controls disable-zoom
           interaction-prompt="none"
           loading="eager" shadow-intensity="0.4" exposure="1.1"
-          class="model-viewer--aside"
-          data-model-id="hero-model">
+          class="model-viewer--aside">
         </model-viewer>
       </div>
 
@@ -187,7 +190,8 @@
           <h2 class="section-title" id="exp-title" data-i18n="section.experience">Experiencia profesional</h2>
         </header>
         <div class="section-body">
-          <ol id="experience-list" class="exp-list" aria-label="Historial profesional"></ol>
+          <ol id="experience-list" class="exp-list" aria-label="Historial profesional"
+              data-i18n-aria-label="exp.list.label"></ol>
         </div>
       </section>
 
@@ -209,17 +213,18 @@
                href="https://meriansco.mggzmn91.workers.dev"
                target="_blank" rel="noopener noreferrer">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Demo
+              <span id="project-cta-label">Demo</span>
             </a>
           </div>
 
           <!-- Stack chips -->
-          <ul id="project-stack" class="stack-chips" role="list" aria-label="Stack tecnológico"></ul>
+          <ul id="project-stack" class="stack-chips" role="list" aria-label="Tecnologías del proyecto"
+              data-i18n-aria-label="project.stack.label"></ul>
 
           <!-- WAI-ARIA tabs -->
           <div class="project-tabs" data-tabs>
             <div id="project-tablist" class="project-tabs__list"
-                 role="tablist" aria-label="Detalles Merian Framework"
+                 role="tablist" aria-label="Detalles del proyecto Merian"
                  data-i18n-aria-label="project.tabs.label"></div>
             <div id="project-panels" class="project-tabs__panels"></div>
           </div>
@@ -234,8 +239,7 @@
               camera-controls disable-zoom
               interaction-prompt="none"
               loading="lazy" shadow-intensity="0.3" exposure="1.0"
-              class="model-viewer--project"
-              data-model-id="merian-model">
+              class="model-viewer--project">
             </model-viewer>
           </div>
 
@@ -273,7 +277,7 @@
         <div class="section-body">
 
           <div class="cert-filters" role="group"
-               aria-label="Filtrar por categoría"
+               aria-label="Filtrar certificaciones por categoría"
                data-i18n-aria-label="cert.filter.label">
             <button type="button" class="cert-filter is-active"
                     data-filter="all" aria-pressed="true"
@@ -335,8 +339,7 @@
           camera-controls disable-zoom
           interaction-prompt="none"
           loading="lazy" shadow-intensity="0.2" exposure="1.1"
-          class="model-viewer--footer"
-          data-model-id="footer-model">
+          class="model-viewer--footer">
         </model-viewer>
       </div>
 
@@ -350,15 +353,10 @@
     </div>
   </footer>
 
-  <!-- Toast / notification popover -->
-  <div id="toast"
-       class="toast"
-       role="status"
-       aria-live="polite"
-       aria-atomic="true"
-       popover="manual"></div>
+  <!-- Toast — visual feedback only; the live region below carries the SR announcement -->
+  <div id="toast" class="toast" aria-hidden="true" popover="manual"></div>
 
-  <!-- Global aria-live region -->
+  <!-- Global aria-live region — announces theme, language, text-size, import/export actions -->
   <div id="live-region" class="sr-only"
        role="status" aria-live="polite" aria-atomic="true"></div>
 

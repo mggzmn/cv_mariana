@@ -12,15 +12,15 @@ export const TRANSLATIONS = {
     "skip": "Saltar al contenido principal",
 
     // Preferences toolbar
-    "prefs.label": "Preferencias inclusivas",
-    "prefs.themeGroup": "Tema de color",
-    "prefs.sizeGroup": "Tamaño de texto",
+    "toolbar.label": "Preferencias y acciones",
     "prefs.langGroup": "Idioma",
-    "prefs.theme": "Modo oscuro",
-    "prefs.size": "Texto grande (A+)",
+    "prefs.theme.toDark": "Tema oscuro",
+    "prefs.theme.toLight": "Tema claro",
+    "prefs.size.toLarge": "Texto grande",
+    "prefs.size.toNormal": "Texto normal",
 
     // Navigation
-    "nav.label": "Navegación principal",
+    "nav.label": "Secciones del currículum",
     "nav.about": "Sobre mí",
     "nav.merian": "Proyecto Merian",
     "nav.skills": "Competencias",
@@ -29,13 +29,7 @@ export const TRANSLATIONS = {
     "nav.certifications": "Certificaciones",
     "nav.languages": "Idiomas",
     "nav.contact": "Contacto",
-
-    // Hero
-    "hero.eyebrow": "Portafolio profesional & currículum web",
-    "hero.email.label": "Enviar correo",
-    "hero.linkedin.label": "Perfil de LinkedIn (nueva pestaña)",
-    "hero.github.label": "Portafolio en GitHub Pages (nueva pestaña)",
-    "hero.contact.label": "Datos de contacto",
+    "aside.label": "Identidad y contacto",
 
     // Toolbar actions
     "action.print": "Imprimir / PDF",
@@ -51,6 +45,10 @@ export const TRANSLATIONS = {
     "section.certifications": "Licencias y certificaciones",
     "section.languages": "Idiomas",
     "section.contact": "Contacto",
+
+    // Experience
+    "exp.list.label": "Historial profesional",
+    "exp.current": "Actual",
 
     // Projects
     "project.cta": "Ver demo en vivo (nueva pestaña)",
@@ -70,9 +68,9 @@ export const TRANSLATIONS = {
     // Footer
     "footer.lead": "Disponible para colaborar en proyectos de e-learning, accesibilidad digital y desarrollo de experiencias de aprendizaje.",
     "footer.rights": "© 2026 Mariana G. Guzmán García. Todos los derechos reservados.",
-    "footer.a11y": "Diseñado conforme a WCAG 2.1 nivel AA.",
+    "footer.a11y": "Diseñado conforme a WCAG 2.2 nivel AA.",
 
-    // Toast messages
+    // Toast / announcement messages
     "toast.theme.dark": "Modo oscuro activado",
     "toast.theme.light": "Modo claro activado",
     "toast.size.large": "Texto grande activado",
@@ -82,23 +80,18 @@ export const TRANSLATIONS = {
     "toast.export.ok": "CV exportado como JSON",
     "toast.import.ok": "CV importado correctamente",
     "toast.import.error": "Error al importar: archivo inválido",
-
-    // Aria labels
-    "aria.scrollProgress": "Progreso de lectura",
-    "aria.liveRegion": "Notificaciones",
-    "aria.navActive": "página actual",
   },
 
   en: {
     "doc.title": "Mariana G. Guzmán García · Learning Technology & Accessibility Specialist",
     "skip": "Skip to main content",
-    "prefs.label": "Inclusive preferences",
-    "prefs.themeGroup": "Color theme",
-    "prefs.sizeGroup": "Text size",
+    "toolbar.label": "Preferences and actions",
     "prefs.langGroup": "Language",
-    "prefs.theme": "Dark mode",
-    "prefs.size": "Large text (A+)",
-    "nav.label": "Main navigation",
+    "prefs.theme.toDark": "Dark mode",
+    "prefs.theme.toLight": "Light mode",
+    "prefs.size.toLarge": "Large text",
+    "prefs.size.toNormal": "Normal text",
+    "nav.label": "Résumé sections",
     "nav.about": "About",
     "nav.merian": "Merian Project",
     "nav.skills": "Skills",
@@ -107,11 +100,7 @@ export const TRANSLATIONS = {
     "nav.certifications": "Certifications",
     "nav.languages": "Languages",
     "nav.contact": "Contact",
-    "hero.eyebrow": "Professional portfolio & web résumé",
-    "hero.email.label": "Send email",
-    "hero.linkedin.label": "LinkedIn profile (new tab)",
-    "hero.github.label": "Portfolio on GitHub Pages (new tab)",
-    "hero.contact.label": "Contact details",
+    "aside.label": "Identity and contact",
     "action.print": "Print / PDF",
     "action.export": "Export JSON",
     "action.import": "Import JSON",
@@ -123,6 +112,8 @@ export const TRANSLATIONS = {
     "section.certifications": "Licenses and certifications",
     "section.languages": "Languages",
     "section.contact": "Contact",
+    "exp.list.label": "Professional history",
+    "exp.current": "Current",
     "project.cta": "View live demo (new tab)",
     "project.stack.label": "Project technologies",
     "project.tabs.label": "Merian project details",
@@ -136,7 +127,7 @@ export const TRANSLATIONS = {
     "cert.status.filtered": "Showing {count} certifications in the selected category",
     "footer.lead": "Available to collaborate on e-learning, digital accessibility and learning experience development projects.",
     "footer.rights": "© 2026 Mariana G. Guzmán García. All rights reserved.",
-    "footer.a11y": "Designed according to WCAG 2.1 level AA.",
+    "footer.a11y": "Designed according to WCAG 2.2 level AA.",
     "toast.theme.dark": "Dark mode enabled",
     "toast.theme.light": "Light mode enabled",
     "toast.size.large": "Large text enabled",
@@ -146,9 +137,6 @@ export const TRANSLATIONS = {
     "toast.export.ok": "CV exported as JSON",
     "toast.import.ok": "CV imported successfully",
     "toast.import.error": "Import error: invalid file",
-    "aria.scrollProgress": "Reading progress",
-    "aria.liveRegion": "Notifications",
-    "aria.navActive": "current page",
   },
 };
 
@@ -174,8 +162,8 @@ export const I18n = {
   },
 
   /**
-   * Updates all [data-i18n], [data-i18n-html], [data-i18n-aria-label] elements
-   * under the given root (defaults to document).
+   * Updates all [data-i18n], [data-i18n-html], [data-i18n-aria-label] and
+   * [data-i18n-placeholder] elements under the given root (defaults to document).
    * @param {string} lang
    * @param {Document | Element} [root]
    */
