@@ -174,7 +174,7 @@ export const CV_DATA = {
       title: "Merian Framework",
       subtitleEs: "Framework empresarial HTML5 y motor híbrido de presentación e-Learning — concebido y desarrollado durante mi gestión como Engineering Lead en Mexico Development Center y mantenido actualmente como demostración técnica abierta.",
       subtitleEn: "Enterprise HTML5 framework and hybrid e-Learning presentation engine — originally conceived and built during my tenure as Engineering Lead at Mexico Development Center, now maintained as an open technical portfolio demo.",
-      url: "https://meriansco.mggzmn91.workers.dev",
+      url: "https://meriansco.mggzmn91.workers.dev/showcase",
       stack: [
         "Vanilla JS (ES6+ Modular)",
         "Clean Architecture & SOLID",

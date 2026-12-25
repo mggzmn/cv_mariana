@@ -15,7 +15,7 @@ Mi trabajo vive en la intersección entre la **ingeniería de software**, el **d
 
 ## 🚀 Proyecto Insignia: Merian Framework
 
-**[Merian — Framework Empresarial HTML5 y Motor Híbrido de Presentación e-Learning](https://meriansco.mggzmn91.workers.dev)**
+**[Merian — Framework Empresarial HTML5 y Motor Híbrido de Presentación e-Learning](https://meriansco.mggzmn91.workers.dev/showcase)**
 
 * **Arquitectura sin dependencias:** Diseñado desde cero con Vanilla JavaScript (ES6+ modular bajo *Clean Architecture* y principios *SOLID*), HTML5 semántico y CSS3 moderno.
 * **Paradigma Híbrido:** Renderiza experiencias educativas tanto en formato de diapositivas secuenciales tradicionales como en páginas web modernas navegables con scroll dinámico.
