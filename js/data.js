@@ -1,19 +1,24 @@
 // js/data.js
 // Single source of truth for all CV content.
 // ES2024 module — no legacy patterns.
+//
+// VERSION: 2.1.0  (bump triggers localStorage cache invalidation in storage.js)
+// Source: CV_Mariana_Guzman_2026-v2.pdf
 
 export const CV_DATA = {
   meta: {
     lang: "es",
     theme: "auto",
     textSize: "normal",
+    version: "2.1.0",   // increment this to invalidate stale localStorage
     lastSaved: null,
   },
 
+  // ── Header & Contact ───────────────────────────────────────────────────────
   header: {
     name: "Mariana G. Guzmán García",
-    titleEs: "Learning Technology & Accessibility Specialist",
-    titleEn: "Learning Technology & Accessibility Specialist",
+    titleEs: "Learning Technology Specialist | Digital Learning Developer | Accessibility Specialist",
+    titleEn: "Learning Technology Specialist | Digital Learning Developer | Accessibility Specialist",
     location: "Oaxaca de Juárez, México",
     availabilityEs: "Disponible para proyectos",
     availabilityEn: "Available for projects",
@@ -22,11 +27,16 @@ export const CV_DATA = {
     github: "https://mggzmn.github.io/cv_mariana/",
   },
 
+  // ── Professional Summary ───────────────────────────────────────────────────
+  // Accurately reflects: custom SCO development with Vanilla JS/HTML5/CSS3,
+  // SCO-to-LMS communication via SCORM 1.2/2004 API (not LMS admin/creation),
+  // WCAG 2.1 / Section 508 / ADA, and technical team leadership.
   summary: {
-    es: "Ingeniera en Sistemas con Maestría en Tecnología Educativa y Competencias Digitales, especializada en el diseño y arquitectura de ecosistemas de aprendizaje digitales accesibles e interactivos (LXD). Experiencia sólida combinando desarrollo web Full Stack, gestión de plataformas LMS y estándares de e-learning (SCORM 1.2/2004) con normativas internacionales de accesibilidad (WCAG, Section 508, ADA) y principios UX. Trayectoria comprobada liderando equipos de ingeniería, optimizando la usabilidad de contenidos educativos y transformando necesidades pedagógicas en soluciones tecnológicas escalables.",
-    en: "Systems Engineer with a Master's degree in Educational Technology and Digital Competencies, specialized in the design and architecture of accessible, interactive digital learning ecosystems (LXD). Solid experience combining Full Stack web development, LMS platform management and e-learning standards (SCORM 1.2/2004) with international accessibility regulations (WCAG, Section 508, ADA) and UX principles. Proven track record leading engineering teams, optimizing the usability of educational content and turning pedagogical needs into scalable technological solutions.",
+    es: "Ingeniera en Sistemas con Maestría en Tecnología Educativa y Competencias Digitales, especializada en el desarrollo de experiencias de aprendizaje digitales accesibles e interactivas (LXD) mediante tecnologías web nativas (Vanilla JavaScript, HTML5, CSS3). Experiencia sólida en la creación de paquetes educativos (SCOs) a medida, resolución de incidencias de comunicación e interoperabilidad con plataformas LMS (SCORM 1.2/2004) y cumplimiento de estándares internacionales de accesibilidad (WCAG 2.1, Section 508, ADA). Trayectoria liderando equipos técnicos y traduciendo objetivos pedagógicos en recursos digitales escalables, responsivos y centrados en el usuario.",
+    en: "Systems Engineer with a Master's degree in Educational Technology and Digital Competencies, specialized in building accessible and interactive digital learning experiences (LXD) using native web technologies (Vanilla JavaScript, HTML5, CSS3). Solid background in custom-built SCO development, diagnosing and resolving SCO-to-LMS communication issues via the SCORM 1.2/2004 API, and meeting international accessibility standards (WCAG 2.1, Section 508, ADA). Proven track record leading technical teams and translating pedagogical goals into scalable, responsive, user-centered digital resources.",
   },
 
+  // ── Professional Experience ────────────────────────────────────────────────
   experience: [
     {
       id: "e1a2b3c4-0001-4000-a000-000000000001",
@@ -35,15 +45,16 @@ export const CV_DATA = {
         en: "Learning Technology Specialist",
       },
       org: "Independiente / Freelance",
+      orgEn: "Independent / Freelance",
       period: { start: "2026-02-01", end: null },
       bullets: [
         {
-          es: "Diseño y arquitectura de experiencias de aprendizaje digitales, motores híbridos de presentación (Merian Framework), simulaciones ramificadas y contenidos aplicando el método EXD, principios de UX y analítica del aprendizaje.",
-          en: "Design and architecture of digital learning experiences, hybrid presentation engines (Merian Framework), branching simulations and content applying the EXD method, UX principles and learning analytics.",
+          es: "Diseño y desarrollo de experiencias de aprendizaje digitales a medida, simulaciones ramificadas y contenidos interactivos aplicando el método EXD, principios de UX y analítica del aprendizaje.",
+          en: "Design and development of custom digital learning experiences, branching simulations, and interactive content applying the EXD method, UX principles, and learning analytics.",
         },
         {
-          es: "Integración de estrategias pedagógicas con estándares internacionales de accesibilidad digital (WCAG 2.1 AA) para garantizar entornos educativos inclusivos y multidispositivo.",
-          en: "Integration of pedagogical strategies with international digital accessibility standards (WCAG 2.1 AA) to guarantee inclusive, multi-device educational environments.",
+          es: "Evolución y mantenimiento de portafolio técnico abierto (Merian Framework Demo) e integración de estándares internacionales de accesibilidad digital (WCAG 2.1 AA) para entornos educativos inclusivos y multidispositivo.",
+          en: "Ongoing development and maintenance of open technical portfolio (Merian Framework Demo) and integration of international digital accessibility standards (WCAG 2.1 AA) for inclusive, multi-device learning environments.",
         },
       ],
     },
@@ -51,19 +62,20 @@ export const CV_DATA = {
       id: "e1a2b3c4-0002-4000-a000-000000000002",
       role: { es: "Engineering Lead", en: "Engineering Lead" },
       org: "Mexico Development Center",
+      orgEn: "Mexico Development Center",
       period: { start: "2023-11-01", end: "2026-02-01" },
       bullets: [
         {
-          es: "Liderazgo, formación y mentoría de equipos técnicos, participando activamente en procesos de reclutamiento, entrevistas, selección y desarrollo profesional.",
-          en: "Leadership, training and mentoring of technical teams, actively participating in recruiting, interviewing, selection and professional development processes.",
+          es: "Liderazgo técnico, formación y mentoría de equipos de desarrollo de contenido e-learning, participando activamente en procesos de reclutamiento, entrevistas técnicas y desarrollo profesional hasta el cierre de operaciones de la empresa.",
+          en: "Technical leadership, training, and mentoring of e-learning content development teams, actively involved in recruiting, technical interviews, and professional development through the company's closure.",
         },
         {
-          es: "Análisis técnico y resolución de incidencias en plataformas LMS para optimizar su rendimiento, usabilidad y experiencia de usuario.",
-          en: "Technical analysis and incident resolution on LMS platforms to optimize performance, usability and user experience.",
+          es: "Arquitectura y desarrollo desde cero del motor híbrido de presentación Merian Framework en Vanilla JavaScript (ES6+), HTML5 y CSS3 bajo Clean Architecture y SOLID, estandarizando la producción de paquetes SCO sin herramientas de autoría tradicionales.",
+          en: "Architected and built the Merian Framework hybrid presentation engine from scratch using Vanilla JavaScript (ES6+), HTML5, and CSS3 under Clean Architecture and SOLID principles, standardizing SCO production without traditional authoring tools.",
         },
         {
-          es: "Desarrollo de experiencias de aprendizaje interactivas y responsivas (JavaScript, HTML, CSS), asegurando la compatibilidad entre navegadores y el cumplimiento de criterios WCAG y Section 508.",
-          en: "Development of interactive, responsive learning experiences (JavaScript, HTML, CSS), ensuring cross-browser compatibility and compliance with WCAG and Section 508 criteria.",
+          es: "Diagnóstico y resolución de incidencias de comunicación (API SCORM 1.2/2004, seguimiento de progreso, calificaciones y estados) entre los paquetes SCO y el LMS, asegurando compatibilidad multinavegador y cumplimiento de WCAG 2.1 y Section 508.",
+          en: "Diagnosed and resolved SCO-to-LMS communication failures (SCORM 1.2/2004 API, progress tracking, grades, and completion states), ensuring cross-browser compatibility and compliance with WCAG 2.1 and Section 508.",
         },
       ],
     },
@@ -71,19 +83,20 @@ export const CV_DATA = {
       id: "e1a2b3c4-0003-4000-a000-000000000003",
       role: { es: "Full Stack Web Developer", en: "Full Stack Web Developer" },
       org: "Mexico Development Center",
+      orgEn: "Mexico Development Center",
       period: { start: "2021-02-01", end: "2023-11-01" },
       bullets: [
         {
-          es: "Asunción del soporte, mantenimiento técnico y estabilización de una plataforma LMS de terceros y sus recursos educativos interactivos (SCOs) ante la ausencia de documentación previa.",
-          en: "Took over support, technical maintenance and stabilization of a third-party LMS platform and its interactive learning resources (SCOs) in the absence of prior documentation.",
+          es: "Relevo técnico, ingeniería inversa, depuración y estabilización de un catálogo heredado de recursos educativos interactivos (SCOs) desarrollados a medida tras la salida del programador anterior y sin documentación previa, asegurando su correcta comunicación con el LMS.",
+          en: "Took over, reverse-engineered, debugged, and stabilized a legacy catalog of custom interactive learning resources (SCOs) with no prior documentation following the previous developer's departure, restoring proper SCO-to-LMS communication.",
         },
         {
-          es: "Desarrollo de interfaces responsivas y funcionalidades en PHP para la gestión de licencias de cursos, integrando estándares SCORM y Adobe Captivate.",
-          en: "Development of responsive interfaces and PHP features for course license management, integrating SCORM standards and Adobe Captivate.",
+          es: "Desarrollo de nuevas interfaces responsivas para cursos interactivos y módulos en PHP para la gestión de licencias y control de acceso, integrando estándares SCORM y Adobe Captivate.",
+          en: "Developed new responsive interfaces for interactive courses and PHP modules for license management and access control, integrating SCORM standards and Adobe Captivate.",
         },
         {
-          es: "Ejecución de auditorías y mejoras de accesibilidad digital bajo requisitos de Section 508 y compatibilidad multidispositivo.",
-          en: "Execution of digital accessibility audits and improvements under Section 508 requirements and multi-device compatibility.",
+          es: "Ejecución de auditorías y remediación técnica de accesibilidad digital bajo requisitos de Section 508 y compatibilidad multidispositivo.",
+          en: "Conducted digital accessibility audits and technical remediation under Section 508 requirements and multi-device compatibility standards.",
         },
       ],
     },
@@ -94,11 +107,12 @@ export const CV_DATA = {
         en: "Freelance Educational Technology Specialist",
       },
       org: "Consultoría Independiente",
+      orgEn: "Independent Consulting",
       period: { start: "2020-12-01", end: "2021-02-01" },
       bullets: [
         {
           es: "Consultoría en educación digital para la transición de procesos de enseñanza a entornos virtuales, diseñando secuencias didácticas y planes de trabajo accesibles centrados en el estudiante.",
-          en: "Digital education consulting for the transition of teaching processes to virtual environments, designing instructional sequences and accessible, student-centered work plans.",
+          en: "Digital education consulting for the transition of in-person teaching processes to virtual environments, designing instructional sequences and accessible, student-centered learning plans.",
         },
       ],
     },
@@ -109,11 +123,12 @@ export const CV_DATA = {
         en: "Web Programmer (Laravel & Vue.js)",
       },
       org: "Ideas Eficientes DC SA de CV (Guadalajara)",
+      orgEn: "Ideas Eficientes DC SA de CV (Guadalajara)",
       period: { start: "2019-11-01", end: "2020-04-01" },
       bullets: [
         {
           es: "Desarrollo Full Stack (Laravel, Vue.js) de un sistema de gestión de inventario para la industria textil, optimizando el seguimiento desde el corte hasta el producto terminado mediante interfaces responsivas.",
-          en: "Full Stack development (Laravel, Vue.js) of an inventory management system for the textile industry, optimizing tracking from cutting to finished product through responsive interfaces.",
+          en: "Full Stack development (Laravel, Vue.js) of an inventory management system for the textile industry, optimizing end-to-end tracking from cutting to finished product through responsive interfaces.",
         },
       ],
     },
@@ -124,46 +139,48 @@ export const CV_DATA = {
         en: "Honorary Web Developer & Educational Content Designer",
       },
       org: "Coord. Gral. de Inclusión Educativa e Innovación (CDMX)",
+      orgEn: "General Coordination of Educational Inclusion and Innovation (Mexico City)",
       period: { start: "2019-01-01", end: "2019-10-01" },
       bullets: [
         {
           es: "Desarrollo de un sistema interno en PHP y MySQL para la gestión operativa de la organización.",
-          en: "Development of an internal PHP and MySQL system for the organization's operational management.",
+          en: "Built an internal PHP and MySQL system for the organization's operational management.",
         },
         {
           es: "Diseño de secuencias didácticas, elaboración de documentación técnica accesible e impartición de talleres prácticos para una escuela de programación.",
-          en: "Design of instructional sequences, preparation of accessible technical documentation and delivery of hands-on workshops for a programming school.",
+          en: "Designed instructional sequences, produced accessible technical documentation, and delivered hands-on workshops for a programming school.",
         },
       ],
     },
     {
       id: "e1a2b3c4-0007-4000-a000-000000000007",
       role: { es: "Auxiliar de Informática", en: "IT Assistant" },
-      org: "Secretaría de la Defensa Nacional (SEDENA · Oaxaca)",
+      org: "Secretaría de la Defensa Nacional (SEDENA — Oaxaca)",
+      orgEn: "Secretariat of National Defense (SEDENA — Oaxaca)",
       period: { start: "2017-09-01", end: "2018-07-01" },
       bullets: [
         {
           es: "Gestión de bases de datos, mantenimiento de sistemas y consolidación de grandes volúmenes de información del personal estatal mediante reportes estadísticos en Excel.",
-          en: "Database management, system maintenance and consolidation of large volumes of state personnel information through statistical reports in Excel.",
+          en: "Database management, system maintenance, and consolidation of large volumes of state personnel records through statistical Excel reporting.",
         },
       ],
     },
   ],
 
+  // ── Featured Project ───────────────────────────────────────────────────────
   projects: [
     {
       id: "p1a2b3c4-0001-4000-a000-000000000001",
       title: "Merian Framework",
-      subtitleEs: "Framework empresarial HTML5 y motor híbrido de presentación e-Learning.",
-      subtitleEn: "Enterprise HTML5 framework and hybrid e-Learning presentation engine.",
+      subtitleEs: "Framework empresarial HTML5 y motor híbrido de presentación e-Learning — concebido y desarrollado durante mi gestión como Engineering Lead en Mexico Development Center y mantenido actualmente como demostración técnica abierta.",
+      subtitleEn: "Enterprise HTML5 framework and hybrid e-Learning presentation engine — originally conceived and built during my tenure as Engineering Lead at Mexico Development Center, now maintained as an open technical portfolio demo.",
       url: "https://meriansco.mggzmn91.workers.dev",
       stack: [
-        "Vanilla JS (ES6+)",
+        "Vanilla JS (ES6+ Modular)",
         "Clean Architecture & SOLID",
         "HTML5",
         "CSS3",
-        "IntersectionObserver",
-        "ResizeObserver",
+        "IntersectionObserver & ResizeObserver",
         "SCORM 1.2 / 2004",
         "WebVTT",
         "WCAG 2.1 AA",
@@ -175,17 +192,15 @@ export const CV_DATA = {
           labelEn: "Hybrid architecture",
           titleEs: "Dos paradigmas de presentación",
           titleEn: "Two presentation paradigms",
-          bodyEs:
-            "Motor capaz de renderizar un mismo contenido bajo dos modos de experiencia, sin dependencias externas:",
-          bodyEn:
-            "An engine capable of rendering the same content under two experience modes, with no external dependencies:",
+          bodyEs: "Ecosistema e-learning sin dependencias externas capaz de renderizar cursos bajo dos paradigmas híbridos:",
+          bodyEn: "Zero-dependency e-learning ecosystem capable of rendering courses under two hybrid paradigms:",
           itemsEs: [
-            "<strong>Modo diapositivas secuenciales:</strong> navegación lineal estilo PowerPoint paso a paso.",
-            "<strong>Modo sitio web navegable:</strong> recorrido por secciones con scroll dinámico y sincronización de visibilidad.",
+            "<strong>Diapositivas secuenciales:</strong> navegación lineal paso a paso, estilo PowerPoint.",
+            "<strong>Sitio web navegable:</strong> recorrido por secciones con scroll dinámico y sincronización de visibilidad en tiempo real.",
           ],
           itemsEn: [
-            "<strong>Sequential slide mode:</strong> linear, PowerPoint-style step-by-step navigation.",
-            "<strong>Navigable website mode:</strong> section-by-section browsing with dynamic scroll and visibility synchronization.",
+            "<strong>Sequential slides:</strong> linear, step-by-step navigation, PowerPoint-style.",
+            "<strong>Navigable website:</strong> section-by-section browsing with dynamic scroll and real-time visibility synchronization.",
           ],
         },
         {
@@ -193,11 +208,9 @@ export const CV_DATA = {
           labelEs: "Subsistemas modulares",
           labelEn: "Modular subsystems",
           titleEs: "Más de 10 subsistemas bajo Clean Architecture y SOLID",
-          titleEn: "Over 10 subsystems under Clean Architecture and SOLID",
-          bodyEs:
-            "Módulos desacoplados y especializados que garantizan mantenibilidad y escalabilidad:",
-          bodyEn:
-            "Decoupled, specialized modules that ensure maintainability and scalability:",
+          titleEn: "10+ subsystems under Clean Architecture and SOLID",
+          bodyEs: "Módulos desacoplados y especializados que garantizan mantenibilidad y escalabilidad:",
+          bodyEn: "Decoupled, single-responsibility modules ensuring maintainability and scalability:",
           itemsEs: [
             "<strong>Motor de visibilidad:</strong> IntersectionObserver y ResizeObserver.",
             "<strong>Tabla de contenidos:</strong> sincronizada en tiempo real con la sección visible.",
@@ -207,11 +220,11 @@ export const CV_DATA = {
             "<strong>Audio / Modal Coordinator:</strong> orquestación centralizada de audio y modales.",
           ],
           itemsEn: [
-            "<strong>Visibility engine:</strong> IntersectionObserver and ResizeObserver.",
-            "<strong>Table of contents:</strong> synchronized in real time with the visible section.",
-            "<strong>Interactive glossary:</strong> linked terms within the content.",
-            "<strong>Quiz Engine:</strong> assessment engine built with the Strategy pattern.",
-            "<strong>ConsoleNav:</strong> debugging console for QA.",
+            "<strong>Visibility engine:</strong> IntersectionObserver and ResizeObserver APIs.",
+            "<strong>Table of contents:</strong> synchronized in real time with the active section.",
+            "<strong>Interactive glossary:</strong> inline linked terms within course content.",
+            "<strong>Quiz Engine:</strong> assessment engine built on the Strategy design pattern.",
+            "<strong>ConsoleNav:</strong> QA debugging console for content validation.",
             "<strong>Audio / Modal Coordinator:</strong> centralized audio and modal orchestration.",
           ],
         },
@@ -225,71 +238,65 @@ export const CV_DATA = {
           bodyEn: null,
           itemsEs: [
             "Coordinación centralizada de audio y modales sin solapamiento de pistas.",
-            "Subtítulos WebVTT (.vtt) integrados.",
+            "Subtítulos WebVTT (.vtt) integrados para accesibilidad.",
             "Pausa automática al cambiar de pestaña para reducir la carga cognitiva.",
-            "Interoperabilidad dual SCORM 1.2 / 2004.",
+            "Interoperabilidad dual SCORM 1.2 / 2004 con el LMS.",
             "Base de conocimiento técnico de 46 documentos.",
           ],
           itemsEn: [
-            "Centralized audio and modal coordination without track overlapping.",
-            "Integrated WebVTT (.vtt) subtitles.",
-            "Automatic pause on tab change to reduce cognitive load.",
-            "Dual SCORM 1.2 / 2004 interoperability.",
-            "Technical knowledge base of 46 documents.",
+            "Centralized audio and modal coordination preventing simultaneous track overlap.",
+            "Integrated WebVTT (.vtt) subtitles for accessibility.",
+            "Automatic pause on browser tab switch to reduce cognitive load.",
+            "Dual SCORM 1.2 / 2004 interoperability with the LMS.",
+            "Technical knowledge base spanning 46 documents.",
           ],
         },
       ],
     },
   ],
 
+  // ── Core Competencies ──────────────────────────────────────────────────────
   skills: [
     {
       id: "s1-edu",
       icon: "🎓",
       titleEs: "Tecnología educativa",
       titleEn: "Educational technology",
-      bodyEs:
-        "Gestión y soporte de LMS, SCORM 1.2/2004, Adobe Captivate, diseño instruccional, método EXD, gamificación (Gameful Learning) y analítica del aprendizaje.",
-      bodyEn:
-        "LMS management and support, SCORM 1.2/2004, Adobe Captivate, instructional design, EXD method, gamification (Gameful Learning) and learning analytics.",
+      bodyEs: "Desarrollo de paquetes SCO a medida, interoperabilidad SCORM 1.2/2004 (API & tracking), diseño instruccional, método EXD, gamificación (Gameful Learning) y analítica del aprendizaje.",
+      bodyEn: "Custom SCO development, SCORM 1.2/2004 API interoperability and tracking, instructional design, EXD method, gamification (Gameful Learning), and learning analytics.",
     },
     {
       id: "s2-a11y",
       icon: "♿",
       titleEs: "Accesibilidad, UX e IA",
       titleEn: "Accessibility, UX and AI",
-      bodyEs:
-        "Estándares WCAG 2.1 AA, Section 508, ADA, diseño inclusivo, diseño centrado en el usuario (UX), creación multimedia accesible y principios de IA responsable.",
-      bodyEn:
-        "WCAG 2.1 AA standards, Section 508, ADA, inclusive design, user-centered design (UX), accessible multimedia creation and responsible AI principles.",
+      bodyEs: "Estándares WCAG 2.1 AA, Section 508, ADA, diseño inclusivo, diseño centrado en el usuario (UX), creación multimedia accesible y principios de IA responsable.",
+      bodyEn: "WCAG 2.1 AA, Section 508, ADA standards, inclusive and user-centered design (UX), accessible multimedia production, and responsible AI principles.",
     },
     {
       id: "s3-dev",
       icon: "⚙️",
       titleEs: "Desarrollo web",
       titleEn: "Web development",
-      bodyEs:
-        "JavaScript (ES6+), Clean Architecture & SOLID, Observer APIs, HTML5, CSS3, PHP, Laravel, Vue.js, MySQL y desarrollo de recursos interactivos (SCOs).",
-      bodyEn:
-        "JavaScript (ES6+), Clean Architecture & SOLID, Observer APIs, HTML5, CSS3, PHP, Laravel, Vue.js, MySQL and development of interactive resources (SCOs).",
+      bodyEs: "JavaScript (ES6+ / Vanilla JS), Clean Architecture & SOLID, Observer APIs, HTML5, CSS3, PHP, Laravel, Vue.js, MySQL y desarrollo de recursos interactivos (SCOs).",
+      bodyEn: "JavaScript (ES6+ / Vanilla JS), Clean Architecture & SOLID, Observer APIs, HTML5, CSS3, PHP, Laravel, Vue.js, MySQL, and interactive resource (SCO) development.",
     },
     {
       id: "s4-lead",
       icon: "🤝",
       titleEs: "Liderazgo y gestión",
       titleEn: "Leadership and management",
-      bodyEs:
-        "Liderazgo de equipos de ingeniería, metodologías ágiles, reclutamiento técnico, mentoría, documentación técnica y gestión de presupuestos.",
-      bodyEn:
-        "Engineering team leadership, agile methodologies, technical recruiting, mentoring, technical documentation and budget management.",
+      bodyEs: "Liderazgo de equipos de ingeniería, metodologías ágiles, reclutamiento técnico, mentoría, documentación técnica y gestión de presupuestos.",
+      bodyEn: "Engineering team leadership, agile methodologies, technical recruiting, mentoring, technical documentation, and budget management.",
     },
   ],
 
+  // ── Academic Background ────────────────────────────────────────────────────
   education: [
     {
       id: "d1-msc",
       degreeEs: "Maestría en Tecnología Educativa y Competencias Digitales",
-      degreeEn: "Master's Degree in Educational Technology and Digital Competencies",
+      degreeEn: "Master's in Educational Technology and Digital Competencies",
       institution: "UNIR México",
       years: "2019 – 2020",
     },
@@ -330,26 +337,30 @@ export const CV_DATA = {
     },
   ],
 
+  // ── Licenses & Certifications ──────────────────────────────────────────────
+  // Category "lxd": Diseño Instruccional, LXD y Accesibilidad
+  // Category "dev": Desarrollo Web, Inteligencia Artificial y Gestión
   certifications: [
-    { id: "c-01", title: "Google UX Design Professional Certificate (v.3)", issuer: "Coursera", year: "2026", category: "lxd" },
-    { id: "c-02", title: "Learning Experience Design: Orientation to the Profession", issuer: "University of Michigan", year: "2026", category: "lxd" },
-    { id: "c-03", title: "Create Video, Audio and Infographics for Online Learning", issuer: "Macquarie University", year: "2026", category: "lxd" },
-    { id: "c-04", title: "An Introduction to Accessibility and Inclusive Design", issuer: "University of Illinois Urbana-Champaign", year: "2026", category: "lxd" },
-    { id: "c-05", title: "Instructional Design Foundations and Applications", issuer: "University of Illinois Urbana-Champaign", year: "2026", category: "lxd" },
-    { id: "c-06", title: "Instructional Design for Active Learning", issuer: "Tecnológico de Monterrey", year: "2026", category: "lxd" },
-    { id: "c-07", title: "Instructional Design Models for Digital Environments", issuer: "Tecnológico de Monterrey", year: "2026", category: "lxd" },
-    { id: "c-08", title: "GL101x: Leading Change — Go Beyond Gamification with Gameful Learning", issuer: "University of Michigan", year: "2026", category: "lxd" },
-    { id: "c-09", title: "Best Practices in Online Teaching and the Educator's New Role", issuer: "IE Foundation", year: "2020", category: "lxd" },
-    { id: "c-10", title: "Responsible AI: Applying AI Principles with Google Cloud", issuer: "Google Cloud", year: "2026", category: "dev" },
-    { id: "c-11", title: "Project Management with Agile Methodologies", issuer: "Fundación Telefónica", year: "2021", category: "dev" },
-    { id: "c-12", title: "Become a Full-Stack Web Developer", issuer: "LinkedIn Learning", year: "2020", category: "dev" },
-    { id: "c-13", title: "JavaScript Algorithms and Data Structures", issuer: "freeCodeCamp", year: "2020", category: "dev" },
-    { id: "c-14", title: "Responsive Web Design", issuer: "freeCodeCamp", year: "2020", category: "dev" },
-    { id: "c-15", title: "Fundamentals of Digital Marketing", issuer: "Google Spain", year: "2017", category: "dev" },
+    { id: "c-01", title: "Google UX Design Professional Certificate (v.3)",                                   issuer: "Coursera",                                    year: "2026", category: "lxd" },
+    { id: "c-02", title: "Learning Experience Design: Orientation to the Profession",                         issuer: "University of Michigan",                       year: "2026", category: "lxd" },
+    { id: "c-03", title: "Create Video, Audio and Infographics for Online Learning",                          issuer: "Macquarie University",                        year: "2026", category: "lxd" },
+    { id: "c-04", title: "An Introduction to Accessibility and Inclusive Design",                             issuer: "University of Illinois Urbana-Champaign",     year: "2026", category: "lxd" },
+    { id: "c-05", title: "Instructional Design Foundations and Applications",                                 issuer: "University of Illinois Urbana-Champaign",     year: "2026", category: "lxd" },
+    { id: "c-06", title: "Diseño Instruccional para el Aprendizaje Activo",                                   issuer: "Tecnológico de Monterrey",                    year: "2026", category: "lxd" },
+    { id: "c-07", title: "Modelos de Diseño Instruccional para Ambientes Digitales",                          issuer: "Tecnológico de Monterrey",                    year: "2026", category: "lxd" },
+    { id: "c-08", title: "GL101x: Leading Change — Go Beyond Gamification with Gameful Learning",             issuer: "University of Michigan",                       year: "2026", category: "lxd" },
+    { id: "c-09", title: "Mejores Prácticas en la Enseñanza Online y el Nuevo Rol del Educador",              issuer: "IE Foundation",                               year: "2020", category: "lxd" },
+    { id: "c-10", title: "Responsible AI: Applying AI Principles with Google Cloud",                          issuer: "Google Cloud",                                year: "2026", category: "dev" },
+    { id: "c-11", title: "Gestión de Proyectos con Metodologías Ágiles",                                      issuer: "Fundación Telefónica",                        year: "2021", category: "dev" },
+    { id: "c-12", title: "Conviértete en Desarrollador Web Full-Stack",                                       issuer: "LinkedIn Learning",                           year: "2020", category: "dev" },
+    { id: "c-13", title: "JavaScript Algorithms and Data Structures",                                         issuer: "freeCodeCamp",                                year: "2020", category: "dev" },
+    { id: "c-14", title: "Responsive Web Design",                                                             issuer: "freeCodeCamp",                                year: "2020", category: "dev" },
+    { id: "c-15", title: "Fundamentos de Marketing Digital",                                                  issuer: "Google España",                               year: "2017", category: "dev" },
   ],
 
+  // ── Languages ──────────────────────────────────────────────────────────────
   languages: [
-    { lang: "Español", level: "Nativo", levelEn: "Native", proficiency: 100 },
-    { lang: "English", level: "Professional Working", levelEn: "Professional Working", proficiency: 75 },
+    { lang: "Español", level: "Nativo",              levelEn: "Native",                     proficiency: 100 },
+    { lang: "English",  level: "Professional Working", levelEn: "Professional Working",      proficiency: 75  },
   ],
 };

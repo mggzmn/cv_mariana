@@ -5,137 +5,149 @@
 
 export const TRANSLATIONS = {
   es: {
-    // Document
+    // ── Document ──────────────────────────────────────────────────────────────
     "doc.title": "Mariana G. Guzmán García · Learning Technology & Accessibility Specialist",
 
-    // Skip link
-    "skip": "Saltar al contenido principal",
+    // ── Skip link ─────────────────────────────────────────────────────────────
+    "skip": "Saltar al contenido",
 
-    // Preferences toolbar
+    // ── Toolbar ───────────────────────────────────────────────────────────────
     "toolbar.label": "Preferencias y acciones",
-    "prefs.langGroup": "Idioma",
-    "prefs.theme.toDark": "Tema oscuro",
-    "prefs.theme.toLight": "Tema claro",
-    "prefs.size.toLarge": "Texto grande",
-    "prefs.size.toNormal": "Texto normal",
 
-    // Navigation
-    "nav.label": "Secciones del currículum",
-    "nav.about": "Sobre mí",
-    "nav.merian": "Proyecto Merian",
-    "nav.skills": "Competencias",
-    "nav.experience": "Experiencia",
-    "nav.education": "Formación",
+    // ── Preference labels (describe the NEXT action) ──────────────────────────
+    "prefs.langGroup":        "Idioma",
+    // These keys are used in controllers.js via refreshPreferenceLabels()
+    "prefs.theme.toDark":     "Tema oscuro",
+    "prefs.theme.toLight":    "Tema claro",
+    "prefs.size.toLarge":     "Texto grande",
+    "prefs.size.toNormal":    "Texto normal",
+    // Legacy keys — kept for any older data-i18n references in HTML
+    "prefs.theme":            "Modo oscuro",
+    "prefs.size":             "Texto grande (A+)",
+
+    // ── Status badge (populated by Renderer, but key kept here as fallback) ──
+    "hero.available": "Disponible para proyectos",
+
+    // ── Navigation ────────────────────────────────────────────────────────────
+    "nav.label":          "Secciones del currículum",
+    "nav.about":          "Sobre mí",
+    "nav.merian":         "Proyecto Merian",
+    "nav.skills":         "Competencias",
+    "nav.experience":     "Experiencia",
+    "nav.education":      "Formación",
     "nav.certifications": "Certificaciones",
-    "nav.languages": "Idiomas",
-    "nav.contact": "Contacto",
-    "aside.label": "Identidad y contacto",
+    "nav.languages":      "Idiomas",
+    "nav.contact":        "Contacto",
+    "aside.label":        "Identidad y contacto",
 
-    // Toolbar actions
-    "action.print": "Imprimir / PDF",
+    // ── Toolbar actions ───────────────────────────────────────────────────────
+    "action.print":  "Imprimir / PDF",
     "action.export": "Exportar JSON",
     "action.import": "Importar JSON",
 
-    // Section titles
-    "section.about": "Perfil profesional",
-    "section.projects": "Proyecto destacado · Merian Framework",
-    "section.skills": "Competencias clave",
-    "section.experience": "Experiencia profesional",
-    "section.education": "Formación académica",
+    // ── Section titles ────────────────────────────────────────────────────────
+    "section.about":          "Perfil profesional",
+    "section.projects":       "Proyecto destacado · Merian Framework",
+    "section.skills":         "Áreas de especialización",
+    "section.experience":     "Experiencia profesional",
+    "section.education":      "Formación académica",
     "section.certifications": "Licencias y certificaciones",
-    "section.languages": "Idiomas",
-    "section.contact": "Contacto",
+    "section.languages":      "Idiomas",
+    "section.contact":        "Contacto",
 
-    // Experience
+    // ── Experience ────────────────────────────────────────────────────────────
     "exp.list.label": "Historial profesional",
-    "exp.current": "Actual",
+    "exp.current":    "Actual",
 
-    // Projects
-    "project.cta": "Ver demo en vivo (nueva pestaña)",
-    "project.stack.label": "Tecnologías del proyecto",
-    "project.tabs.label": "Detalles del proyecto Merian",
+    // ── Projects ──────────────────────────────────────────────────────────────
+    "project.cta":        "Ver demo en vivo (nueva pestaña)",
+    "project.stack.label": "Stack tecnológico",
+    "project.tabs.label":  "Detalles del proyecto Merian",
 
-    // Certifications
-    "cert.filter.label": "Filtrar certificaciones por categoría",
-    "cert.filter.all": "Todas",
-    "cert.filter.lxd": "Diseño instruccional, LXD y accesibilidad",
-    "cert.filter.dev": "Desarrollo web, IA y gestión",
-    "cert.badge.lxd": "LXD",
-    "cert.badge.dev": "Dev",
-    "cert.status.all": "Mostrando {count} certificaciones",
-    "cert.status.filtered": "Mostrando {count} certificaciones en la categoría seleccionada",
+    // ── Certifications ────────────────────────────────────────────────────────
+    "cert.filter.label":     "Filtrar por categoría",
+    "cert.filter.all":       "Todas",
+    "cert.filter.lxd":       "LXD & Accesibilidad",
+    "cert.filter.dev":       "Dev & IA",
+    "cert.badge.lxd":        "LXD",
+    "cert.badge.dev":        "Dev",
+    "cert.status.all":       "Mostrando {count} certificaciones",
+    "cert.status.filtered":  "Mostrando {count} certificaciones en la categoría seleccionada",
 
-    // Footer
-    "footer.lead": "Disponible para colaborar en proyectos de e-learning, accesibilidad digital y desarrollo de experiencias de aprendizaje.",
+    // ── Footer ────────────────────────────────────────────────────────────────
+    "footer.lead":   "Disponible para colaborar en proyectos de e-learning, accesibilidad digital y desarrollo de experiencias de aprendizaje.",
     "footer.rights": "© 2026 Mariana G. Guzmán García. Todos los derechos reservados.",
-    "footer.a11y": "Diseñado conforme a WCAG 2.2 nivel AA.",
+    "footer.a11y":   "Diseñado conforme a WCAG 2.2 nivel AA.",
 
-    // Toast / announcement messages
-    "toast.theme.dark": "Modo oscuro activado",
-    "toast.theme.light": "Modo claro activado",
-    "toast.size.large": "Texto grande activado",
-    "toast.size.normal": "Tamaño de texto restaurado",
-    "toast.lang.es": "Idioma cambiado a español",
-    "toast.lang.en": "Language changed to English",
-    "toast.export.ok": "CV exportado como JSON",
-    "toast.import.ok": "CV importado correctamente",
-    "toast.import.error": "Error al importar: archivo inválido",
+    // ── Toast / announcement messages ─────────────────────────────────────────
+    "toast.theme.dark":    "Modo oscuro activado",
+    "toast.theme.light":   "Modo claro activado",
+    "toast.size.large":    "Texto grande activado",
+    "toast.size.normal":   "Tamaño de texto restaurado",
+    "toast.lang.es":       "Idioma cambiado a español",
+    "toast.lang.en":       "Language changed to English",
+    "toast.export.ok":     "CV exportado como JSON",
+    "toast.import.ok":     "CV importado correctamente",
+    "toast.import.error":  "Error al importar: archivo inválido",
   },
 
   en: {
     "doc.title": "Mariana G. Guzmán García · Learning Technology & Accessibility Specialist",
     "skip": "Skip to main content",
     "toolbar.label": "Preferences and actions",
-    "prefs.langGroup": "Language",
-    "prefs.theme.toDark": "Dark mode",
-    "prefs.theme.toLight": "Light mode",
-    "prefs.size.toLarge": "Large text",
-    "prefs.size.toNormal": "Normal text",
-    "nav.label": "Résumé sections",
-    "nav.about": "About",
-    "nav.merian": "Merian Project",
-    "nav.skills": "Skills",
-    "nav.experience": "Experience",
-    "nav.education": "Education",
+    "prefs.langGroup":        "Language",
+    "prefs.theme.toDark":     "Dark mode",
+    "prefs.theme.toLight":    "Light mode",
+    "prefs.size.toLarge":     "Large text",
+    "prefs.size.toNormal":    "Normal text",
+    "prefs.theme":            "Dark mode",
+    "prefs.size":             "Large text (A+)",
+    "hero.available":         "Available for projects",
+    "nav.label":          "Résumé sections",
+    "nav.about":          "About",
+    "nav.merian":         "Merian Project",
+    "nav.skills":         "Skills",
+    "nav.experience":     "Experience",
+    "nav.education":      "Education",
     "nav.certifications": "Certifications",
-    "nav.languages": "Languages",
-    "nav.contact": "Contact",
-    "aside.label": "Identity and contact",
-    "action.print": "Print / PDF",
+    "nav.languages":      "Languages",
+    "nav.contact":        "Contact",
+    "aside.label":        "Identity and contact",
+    "action.print":  "Print / PDF",
     "action.export": "Export JSON",
     "action.import": "Import JSON",
-    "section.about": "Professional profile",
-    "section.projects": "Featured project · Merian Framework",
-    "section.skills": "Key skills",
-    "section.experience": "Professional experience",
-    "section.education": "Academic background",
+    "section.about":          "Professional profile",
+    "section.projects":       "Featured project · Merian Framework",
+    "section.skills":         "Areas of expertise",
+    "section.experience":     "Professional experience",
+    "section.education":      "Academic background",
     "section.certifications": "Licenses and certifications",
-    "section.languages": "Languages",
-    "section.contact": "Contact",
+    "section.languages":      "Languages",
+    "section.contact":        "Contact",
     "exp.list.label": "Professional history",
-    "exp.current": "Current",
-    "project.cta": "View live demo (new tab)",
-    "project.stack.label": "Project technologies",
-    "project.tabs.label": "Merian project details",
-    "cert.filter.label": "Filter certifications by category",
-    "cert.filter.all": "All",
-    "cert.filter.lxd": "Instructional design, LXD and accessibility",
-    "cert.filter.dev": "Web development, AI and management",
-    "cert.badge.lxd": "LXD",
-    "cert.badge.dev": "Dev",
-    "cert.status.all": "Showing {count} certifications",
+    "exp.current":    "Current",
+    "project.cta":         "View live demo (new tab)",
+    "project.stack.label": "Tech stack",
+    "project.tabs.label":  "Merian project details",
+    "cert.filter.label":    "Filter by category",
+    "cert.filter.all":      "All",
+    "cert.filter.lxd":      "LXD & Accessibility",
+    "cert.filter.dev":      "Dev & AI",
+    "cert.badge.lxd":       "LXD",
+    "cert.badge.dev":       "Dev",
+    "cert.status.all":      "Showing {count} certifications",
     "cert.status.filtered": "Showing {count} certifications in the selected category",
-    "footer.lead": "Available to collaborate on e-learning, digital accessibility and learning experience development projects.",
+    "footer.lead":   "Available to collaborate on e-learning, digital accessibility, and learning experience development projects.",
     "footer.rights": "© 2026 Mariana G. Guzmán García. All rights reserved.",
-    "footer.a11y": "Designed according to WCAG 2.2 level AA.",
-    "toast.theme.dark": "Dark mode enabled",
-    "toast.theme.light": "Light mode enabled",
-    "toast.size.large": "Large text enabled",
-    "toast.size.normal": "Normal text size restored",
-    "toast.lang.es": "Idioma cambiado a español",
-    "toast.lang.en": "Language changed to English",
-    "toast.export.ok": "CV exported as JSON",
-    "toast.import.ok": "CV imported successfully",
+    "footer.a11y":   "Designed according to WCAG 2.2 level AA.",
+    "toast.theme.dark":   "Dark mode enabled",
+    "toast.theme.light":  "Light mode enabled",
+    "toast.size.large":   "Large text enabled",
+    "toast.size.normal":  "Normal text size restored",
+    "toast.lang.es":      "Idioma cambiado a español",
+    "toast.lang.en":      "Language changed to English",
+    "toast.export.ok":    "CV exported as JSON",
+    "toast.import.ok":    "CV imported successfully",
     "toast.import.error": "Import error: invalid file",
   },
 };
@@ -196,7 +208,7 @@ export const I18n = {
 
   /**
    * Formats an ISO date string to a localised short month+year string.
-   * Uses UTC noon to avoid timezone edge cases.
+   * Uses UTC noon to avoid timezone edge-case date shifts.
    * @param {string} isoDate - e.g. "2026-02-01"
    * @param {string} [lang]
    * @returns {string} e.g. "feb. 2026" / "Feb 2026"

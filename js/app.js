@@ -8,7 +8,8 @@ import { Renderer }    from "./render.js";
 import { Controllers } from "./controllers.js";
 
 // ── 1. Load persisted state or fall back to seed data ─────────────────────────
-const state = Storage.load() ?? structuredClone(CV_DATA);
+// Pass the current data version so stale localStorage caches are discarded.
+const state = Storage.load(CV_DATA.meta.version) ?? structuredClone(CV_DATA);
 
 // ── 2. Apply theme + text-size before first paint (no flash) ─────────────────
 const resolvedTheme =

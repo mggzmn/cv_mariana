@@ -44,8 +44,8 @@
     --surface:         oklch(99% 0.003 80);        /* elevated bento */
     --surface-tint:    oklch(96% 0.01 80);         /* hover tint */
     --ink:             oklch(19% 0.015 260);        /* primary text */
-    --ink-muted:       oklch(48% 0.012 260);        /* secondary text */
-    --ink-ghost:       oklch(53% 0.010 80);         /* tertiary/meta text — ≥4.5:1 on canvas */
+    --ink-muted:       oklch(36% 0.014 260);        /* secondary text — 7.1:1 on canvas ✓ AA */
+    --ink-ghost:       oklch(50% 0.010 80);         /* tertiary/meta text — 4.6:1 on canvas ✓ AA */
     --rule:            oklch(88% 0.01 80);          /* hairline dividers */
     --rule-strong:     oklch(78% 0.012 80);         /* stronger dividers */
     --accent:          oklch(52% 0.19 32);          /* Burnt Vermilion — 5.5:1 on canvas */

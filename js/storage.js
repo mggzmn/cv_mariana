@@ -7,11 +7,27 @@ const STORAGE_KEY = "mg-cv-data";
 let _saveTimer = null;
 
 export const Storage = {
-  load() {
+  /**
+   * Loads persisted state from localStorage.
+   * Returns null if nothing is stored, storage is unavailable, or the stored
+   * data version is older than the current CV_DATA version (stale cache).
+   * @param {string} [currentVersion] - semver string from CV_DATA.meta.version
+   * @returns {object | null}
+   */
+  load(currentVersion) {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
-      return structuredClone(JSON.parse(raw));
+
+      const parsed = JSON.parse(raw);
+
+      // Version mismatch: discard stale cached data so the new CV_DATA seed loads.
+      if (currentVersion && parsed?.meta?.version !== currentVersion) {
+        this.clear();
+        return null;
+      }
+
+      return structuredClone(parsed);
     } catch {
       return null;
     }
