@@ -25,6 +25,7 @@ export const CV_DATA = {
     email: "mggzmn91@gmail.com",
     linkedin: "https://www.linkedin.com/in/mariana-guzman-mggzmn",
     github: "https://mggzmn.github.io/cv_mariana/",
+    merian: "https://meriansco.mggzmn91.workers.dev/showcase",
   },
 
   // ── Professional Summary ───────────────────────────────────────────────────

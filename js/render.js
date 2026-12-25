@@ -43,6 +43,9 @@ export const Renderer = {
 
     const gh = document.getElementById("header-github");
     if (gh) gh.href = header.github;
+
+    const merian = document.getElementById("header-merian");
+    if (merian) merian.href = header.merian;
   },
 
   renderAbout(state) {
